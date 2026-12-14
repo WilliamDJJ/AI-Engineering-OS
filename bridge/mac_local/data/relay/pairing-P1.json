@@ -1,0 +1,106 @@
+{
+  "synthetic": true,
+  "request": {
+    "site_id": "synthetic_pairing_site",
+    "agent_id": "synthetic_mac",
+    "public_key": "KsTkUpXoObQ9VCpFxbrxsnr7eALLb/KVvnzuyhH4X78=",
+    "device_label": "Fixture Mac 测试",
+    "scope": "executor_transport_v1"
+  },
+  "challenge_response": {
+    "pairing_version": "1",
+    "challenge": {
+      "pairing_version": "1",
+      "action": "enroll",
+      "site_id": "synthetic_pairing_site",
+      "site_origin": "https://relay.example.test",
+      "owner_binding": "synthetic_site_owner",
+      "challenge_id": "33333333-3333-4333-8333-333333333333",
+      "nonce": "44444444-4444-4444-8444-444444444444",
+      "agent_id": "synthetic_mac",
+      "public_key": "KsTkUpXoObQ9VCpFxbrxsnr7eALLb/KVvnzuyhH4X78=",
+      "public_key_fingerprint": "daa5e4d3eb88e3f72f5a25cb2403330961b37c9a9a593f27e56e435028cf148e",
+      "device_label": "Fixture Mac 测试",
+      "scope": "executor_transport_v1",
+      "created_at": 1791118800000,
+      "expires_at": 1791119100000
+    },
+    "proof_message": "relay-pairing-v1\n{\"action\":\"enroll\",\"agent_id\":\"synthetic_mac\",\"challenge_id\":\"33333333-3333-4333-8333-333333333333\",\"created_at\":1791118800000,\"device_label\":\"Fixture Mac 测试\",\"expires_at\":1791119100000,\"nonce\":\"44444444-4444-4444-8444-444444444444\",\"owner_binding\":\"synthetic_site_owner\",\"pairing_version\":\"1\",\"public_key\":\"KsTkUpXoObQ9VCpFxbrxsnr7eALLb/KVvnzuyhH4X78=\",\"public_key_fingerprint\":\"daa5e4d3eb88e3f72f5a25cb2403330961b37c9a9a593f27e56e435028cf148e\",\"scope\":\"executor_transport_v1\",\"site_id\":\"synthetic_pairing_site\",\"site_origin\":\"https://relay.example.test\"}",
+    "confirmation": "enroll synthetic_mac key daa5e4d3eb88e3f72f5a25cb2403330961b37c9a9a593f27e56e435028cf148e",
+    "execution_authority": false
+  },
+  "canonical_challenge_sha256": "248c1536f4cf26a9c07e4a114216ed39d8acfd38a592d330ea7ff89081a48d92",
+  "proof_message_sha256": "fd77251f5ee7ab8fb0e88b16498e37f189a0c56a3a4407cda896573b59487d8b",
+  "enrollment": {
+    "site_id": "synthetic_pairing_site",
+    "challenge_id": "33333333-3333-4333-8333-333333333333",
+    "proof": "d/a4wG3LL0yUO6pnXxViUVI+5QLNCwbpFjYaexVC0dD1FFYQUqDWQBfUbi2gRdCWrObK2/m78V9WoPlXI8gcDQ==",
+    "confirmation": "enroll synthetic_mac key daa5e4d3eb88e3f72f5a25cb2403330961b37c9a9a593f27e56e435028cf148e"
+  },
+  "enrollment_response": {
+    "pairing_version": "1",
+    "site_id": "synthetic_pairing_site",
+    "owner_binding": "synthetic_site_owner",
+    "enrollment_id": "33333333-3333-4333-8333-333333333333",
+    "duplicate": false,
+    "enrolled_at": "2026-10-04T13:00:01.000Z",
+    "device": {
+      "agent_id": "synthetic_mac",
+      "device_label": "Fixture Mac 测试",
+      "public_key_fingerprint": "daa5e4d3eb88e3f72f5a25cb2403330961b37c9a9a593f27e56e435028cf148e",
+      "scope": "executor_transport_v1",
+      "active": true,
+      "created_at": "2026-10-04T13:00:01.000Z",
+      "revoked_at": null,
+      "enrollment_id": "33333333-3333-4333-8333-333333333333"
+    },
+    "execution_authority": false
+  },
+  "enrollment_replay_response": {
+    "pairing_version": "1",
+    "site_id": "synthetic_pairing_site",
+    "owner_binding": "synthetic_site_owner",
+    "enrollment_id": "33333333-3333-4333-8333-333333333333",
+    "duplicate": true,
+    "enrolled_at": "2026-10-04T13:00:01.000Z",
+    "device": {
+      "agent_id": "synthetic_mac",
+      "device_label": "Fixture Mac 测试",
+      "public_key_fingerprint": "daa5e4d3eb88e3f72f5a25cb2403330961b37c9a9a593f27e56e435028cf148e",
+      "scope": "executor_transport_v1",
+      "active": true,
+      "created_at": "2026-10-04T13:00:01.000Z",
+      "revoked_at": null,
+      "enrollment_id": "33333333-3333-4333-8333-333333333333"
+    },
+    "execution_authority": false
+  },
+  "revocation": {
+    "site_id": "synthetic_pairing_site",
+    "request_id": "55555555-5555-4555-8555-555555555555",
+    "agent_id": "synthetic_mac",
+    "public_key_fingerprint": "daa5e4d3eb88e3f72f5a25cb2403330961b37c9a9a593f27e56e435028cf148e",
+    "confirmation": "revoke synthetic_mac key daa5e4d3eb88e3f72f5a25cb2403330961b37c9a9a593f27e56e435028cf148e"
+  },
+  "revocation_response": {
+    "pairing_version": "1",
+    "site_id": "synthetic_pairing_site",
+    "owner_binding": "synthetic_site_owner",
+    "revocation_id": "55555555-5555-4555-8555-555555555555",
+    "duplicate": false,
+    "recorded_at": "2026-10-04T13:00:02.000Z",
+    "device": {
+      "agent_id": "synthetic_mac",
+      "device_label": "Fixture Mac 测试",
+      "public_key_fingerprint": "daa5e4d3eb88e3f72f5a25cb2403330961b37c9a9a593f27e56e435028cf148e",
+      "scope": "executor_transport_v1",
+      "active": false,
+      "created_at": "2026-10-04T13:00:01.000Z",
+      "revoked_at": "2026-10-04T13:00:02.000Z",
+      "enrollment_id": "33333333-3333-4333-8333-333333333333"
+    },
+    "outstanding_work": "withdraw_unstarted_reconcile_started_on_original_executor",
+    "issued_envelopes": "cannot_recall",
+    "execution_authority": false
+  }
+}

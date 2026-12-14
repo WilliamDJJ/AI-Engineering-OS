@@ -1,0 +1,1628 @@
+{
+  "contract_version": "1.1",
+  "supplement": "S1",
+  "description": "Structural response schemas derived from actual synthetic outputs. State/core_state/error vocabularies and semantic invariants are defined by the immutable 1.1 contract and S1 prose. Examples are not production authority.",
+  "new_requests": {
+    "/api/agent/v1/events/reconcile": {
+      "type": "object",
+      "properties": {
+        "job_id": {
+          "type": "string"
+        },
+        "event_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "job_id",
+        "event_id"
+      ],
+      "additionalProperties": false
+    },
+    "/api/agent/v1/deliveries/reconcile": {
+      "type": "object",
+      "properties": {
+        "delivery_id": {
+          "type": "string"
+        },
+        "attempt_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "delivery_id",
+        "attempt_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "responses": {
+    "claim": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "contract_version": {
+              "type": "string",
+              "enum": [
+                "1.1"
+              ]
+            },
+            "job": {
+              "type": "object",
+              "properties": {
+                "acceptance_criteria": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "approval": {
+                  "type": "object",
+                  "properties": {
+                    "approval_id": {
+                      "type": "string"
+                    },
+                    "approved_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "approved_material_sha256": {
+                      "type": "string"
+                    },
+                    "explicit_command": {
+                      "type": "string",
+                      "enum": [
+                        "aios-submit"
+                      ]
+                    },
+                    "origin_binding_id": {
+                      "type": "string"
+                    },
+                    "owner_binding": {
+                      "type": "string"
+                    },
+                    "plan_id": {
+                      "type": "string"
+                    },
+                    "plan_sha256": {
+                      "type": "string"
+                    },
+                    "revision": {
+                      "type": "integer"
+                    },
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "user"
+                      ]
+                    },
+                    "scope_sha256": {
+                      "type": "string"
+                    },
+                    "source": {
+                      "type": "string",
+                      "enum": [
+                        "CLOUD_CLIENT_ATTESTATION"
+                      ]
+                    },
+                    "spec_sha256": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "approval_id",
+                    "approved_at",
+                    "approved_material_sha256",
+                    "explicit_command",
+                    "origin_binding_id",
+                    "owner_binding",
+                    "plan_id",
+                    "plan_sha256",
+                    "revision",
+                    "role",
+                    "scope_sha256",
+                    "source",
+                    "spec_sha256"
+                  ],
+                  "additionalProperties": false
+                },
+                "approved_material": {
+                  "type": "object",
+                  "properties": {
+                    "schema": {
+                      "const": 1
+                    },
+                    "renderer": {
+                      "const": 1
+                    },
+                    "target": {
+                      "type": "object",
+                      "properties": {
+                        "project_ref": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 240,
+                          "pattern": "^(?=[\\s\\S]*\\S)[^\\r\\u0000]*$"
+                        },
+                        "mode": {
+                          "enum": [
+                            "registered",
+                            "existing_project",
+                            "new_idea"
+                          ]
+                        },
+                        "folder": {
+                          "anyOf": [
+                            {
+                              "type": "null"
+                            },
+                            {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 120,
+                              "pattern": "^(?=[\\s\\S]*\\S)[^\\r\\u0000]*$"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "project_ref",
+                        "mode",
+                        "folder"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "discussion": {
+                      "type": "object",
+                      "properties": {
+                        "title": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200,
+                          "pattern": "^(?=[\\s\\S]*\\S)[^\\r\\u0000]*$"
+                        },
+                        "goal": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 8000,
+                          "pattern": "^(?=[\\s\\S]*\\S)[^\\r\\u0000]*$"
+                        },
+                        "constraints": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 1000,
+                            "pattern": "^(?=[\\s\\S]*\\S)[^\\r\\u0000]*$"
+                          },
+                          "minItems": 0,
+                          "maxItems": 40
+                        },
+                        "acceptance_criteria": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 1000,
+                            "pattern": "^(?=[\\s\\S]*\\S)[^\\r\\u0000]*$"
+                          },
+                          "minItems": 1,
+                          "maxItems": 40
+                        },
+                        "non_goals": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 1000,
+                            "pattern": "^(?=[\\s\\S]*\\S)[^\\r\\u0000]*$"
+                          },
+                          "minItems": 0,
+                          "maxItems": 40
+                        },
+                        "decisions": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 1000,
+                            "pattern": "^(?=[\\s\\S]*\\S)[^\\r\\u0000]*$"
+                          },
+                          "minItems": 0,
+                          "maxItems": 40
+                        },
+                        "open_questions": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 1000,
+                            "pattern": "^(?=[\\s\\S]*\\S)[^\\r\\u0000]*$"
+                          },
+                          "minItems": 0,
+                          "maxItems": 40
+                        }
+                      },
+                      "required": [
+                        "title",
+                        "goal",
+                        "constraints",
+                        "acceptance_criteria",
+                        "non_goals",
+                        "decisions",
+                        "open_questions"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "outline": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 10000,
+                        "pattern": "^(?=[\\s\\S]*\\S)[^\\r\\u0000]*$"
+                      },
+                      "minItems": 1,
+                      "maxItems": 100
+                    },
+                    "actions": {
+                      "oneOf": [
+                        {
+                          "const": [
+                            "publish"
+                          ]
+                        },
+                        {
+                          "const": [
+                            "publish",
+                            "execute"
+                          ]
+                        },
+                        {
+                          "const": [
+                            "register",
+                            "publish"
+                          ]
+                        },
+                        {
+                          "const": [
+                            "register",
+                            "publish",
+                            "execute"
+                          ]
+                        },
+                        {
+                          "const": [
+                            "promote",
+                            "publish"
+                          ]
+                        },
+                        {
+                          "const": [
+                            "promote",
+                            "publish",
+                            "execute"
+                          ]
+                        }
+                      ]
+                    },
+                    "limits": {
+                      "type": "object",
+                      "properties": {
+                        "objects": {
+                          "anyOf": [
+                            {
+                              "type": "null"
+                            },
+                            {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 9007199254740991
+                            }
+                          ]
+                        },
+                        "runs": {
+                          "anyOf": [
+                            {
+                              "type": "null"
+                            },
+                            {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 9007199254740991
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "objects",
+                        "runs"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "cancel_policy": {
+                      "const": "WITHDRAW_UNSTARTED_RECONCILE_STARTED"
+                    },
+                    "final_boundary": {
+                      "const": "READY_FOR_HUMAN_REVIEW"
+                    }
+                  },
+                  "required": [
+                    "schema",
+                    "renderer",
+                    "target",
+                    "discussion",
+                    "outline",
+                    "actions",
+                    "limits",
+                    "cancel_policy",
+                    "final_boundary"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Schema 1 / renderer 1. Additional semantic checks enforce target/action compatibility, local-mapping-only targets, scalar Unicode, UTF-8 256 KiB ceiling, and reject numeric runs with execute."
+                },
+                "approved_material_sha256": {
+                  "type": "string"
+                },
+                "contract_version": {
+                  "type": "string",
+                  "enum": [
+                    "1.1"
+                  ]
+                },
+                "documents": {
+                  "type": "object",
+                  "properties": {
+                    "plan": {
+                      "type": "string"
+                    },
+                    "spec": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "plan",
+                    "spec"
+                  ],
+                  "additionalProperties": false
+                },
+                "import_key": {
+                  "type": "string"
+                },
+                "job_id": {
+                  "type": "string"
+                },
+                "origin_binding_id": {
+                  "type": "string"
+                },
+                "plan_id": {
+                  "type": "string"
+                },
+                "plan_sha256": {
+                  "type": "string"
+                },
+                "project_ref": {
+                  "type": "string"
+                },
+                "revision": {
+                  "type": "integer"
+                },
+                "scope": {
+                  "type": "string"
+                },
+                "scope_sha256": {
+                  "type": "string"
+                },
+                "spec_sha256": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "acceptance_criteria",
+                "approval",
+                "approved_material",
+                "approved_material_sha256",
+                "contract_version",
+                "documents",
+                "import_key",
+                "job_id",
+                "origin_binding_id",
+                "plan_id",
+                "plan_sha256",
+                "project_ref",
+                "revision",
+                "scope",
+                "scope_sha256",
+                "spec_sha256"
+              ],
+              "additionalProperties": false
+            },
+            "lease": {
+              "type": "object",
+              "properties": {
+                "token": {
+                  "type": "string"
+                },
+                "expires_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "generation": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "token",
+                "expires_at",
+                "generation"
+              ],
+              "additionalProperties": false
+            },
+            "cancel_requested": {
+              "type": "boolean"
+            },
+            "lease_generation": {
+              "type": "integer"
+            },
+            "control_generation": {
+              "type": "integer"
+            },
+            "execution_authority": {
+              "const": false
+            },
+            "requires_confirmed_ack": {
+              "const": true
+            }
+          },
+          "required": [
+            "contract_version",
+            "job",
+            "lease",
+            "cancel_requested",
+            "lease_generation",
+            "control_generation",
+            "execution_authority",
+            "requires_confirmed_ack"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "contract_version": {
+              "const": "1.1"
+            },
+            "job": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "contract_version",
+            "job"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "ack": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "type": "string",
+          "enum": [
+            "1.1"
+          ]
+        },
+        "state": {
+          "type": "string"
+        },
+        "local_submission_id": {
+          "type": "string"
+        },
+        "import_sha256": {
+          "type": "string"
+        },
+        "approved_material_sha256": {
+          "type": "string"
+        },
+        "lease_generation": {
+          "type": "integer"
+        },
+        "control_generation": {
+          "type": "integer"
+        },
+        "ingestion": {
+          "type": "string",
+          "enum": [
+            "import_acknowledged"
+          ]
+        },
+        "execution_authority": {
+          "const": false
+        },
+        "requires_current_heartbeat_and_local_gates": {
+          "const": true
+        }
+      },
+      "required": [
+        "contract_version",
+        "state",
+        "local_submission_id",
+        "import_sha256",
+        "approved_material_sha256",
+        "lease_generation",
+        "control_generation",
+        "ingestion",
+        "execution_authority",
+        "requires_current_heartbeat_and_local_gates"
+      ],
+      "additionalProperties": false
+    },
+    "reconcile": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "type": "string",
+          "enum": [
+            "1.1"
+          ]
+        },
+        "job_id": {
+          "type": "string"
+        },
+        "import_key": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "local_run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "generation": {
+          "type": "integer"
+        },
+        "lease_expired": {
+          "type": "boolean"
+        },
+        "cancel_requested": {
+          "type": "boolean"
+        },
+        "scope_sha256": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer"
+        },
+        "local_submission_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "import_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "target_mapping_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "local_document_revision": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "approved_material_sha256": {
+          "type": "string"
+        },
+        "spec_sha256": {
+          "type": "string"
+        },
+        "plan_sha256": {
+          "type": "string"
+        },
+        "approval_id": {
+          "type": "string"
+        },
+        "origin_binding_id": {
+          "type": "string"
+        },
+        "lease_generation": {
+          "type": "integer"
+        },
+        "control_generation": {
+          "type": "integer"
+        },
+        "core_state": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "PUBLISHED_BACKLOG",
+                "RUNNING",
+                "HUMAN_BLOCKER",
+                "READY_FOR_HUMAN_REVIEW",
+                "CANCELLED",
+                "LATE_AFTER_CANCEL",
+                "OUTCOME_UNKNOWN",
+                "RETRYABLE_ERROR",
+                "RECONCILIATION_REQUIRED",
+                "REPAIR_REQUIRED",
+                "HELD"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "execution_authority": {
+          "const": false
+        }
+      },
+      "required": [
+        "contract_version",
+        "job_id",
+        "import_key",
+        "state",
+        "local_run_id",
+        "generation",
+        "lease_expired",
+        "cancel_requested",
+        "scope_sha256",
+        "revision",
+        "local_submission_id",
+        "import_sha256",
+        "target_mapping_version",
+        "local_document_revision",
+        "approved_material_sha256",
+        "spec_sha256",
+        "plan_sha256",
+        "approval_id",
+        "origin_binding_id",
+        "lease_generation",
+        "control_generation",
+        "core_state",
+        "execution_authority"
+      ],
+      "additionalProperties": false
+    },
+    "heartbeat": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "type": "string",
+          "enum": [
+            "1.1"
+          ]
+        },
+        "state": {
+          "type": "string"
+        },
+        "cancel_requested": {
+          "type": "boolean"
+        },
+        "lease_expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lease_generation": {
+          "type": "integer"
+        },
+        "control_generation": {
+          "type": "integer"
+        },
+        "core_state": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "PUBLISHED_BACKLOG",
+                "RUNNING",
+                "HUMAN_BLOCKER",
+                "READY_FOR_HUMAN_REVIEW",
+                "CANCELLED",
+                "LATE_AFTER_CANCEL",
+                "OUTCOME_UNKNOWN",
+                "RETRYABLE_ERROR",
+                "RECONCILIATION_REQUIRED",
+                "REPAIR_REQUIRED",
+                "HELD"
+              ]
+            },
+            {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "PUBLISHED_BACKLOG",
+                    "RUNNING",
+                    "HUMAN_BLOCKER",
+                    "READY_FOR_HUMAN_REVIEW",
+                    "CANCELLED",
+                    "LATE_AFTER_CANCEL",
+                    "OUTCOME_UNKNOWN",
+                    "RETRYABLE_ERROR",
+                    "RECONCILIATION_REQUIRED",
+                    "REPAIR_REQUIRED",
+                    "HELD"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          ]
+        },
+        "execution_authority": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "subject_to_existing_local_gates"
+              ]
+            },
+            {
+              "const": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "contract_version",
+        "state",
+        "cancel_requested",
+        "lease_expires_at",
+        "lease_generation",
+        "control_generation",
+        "core_state",
+        "execution_authority"
+      ],
+      "additionalProperties": false
+    },
+    "events": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "type": "string",
+          "enum": [
+            "1.1"
+          ]
+        },
+        "accepted": {
+          "type": "boolean"
+        },
+        "duplicate": {
+          "type": "boolean"
+        },
+        "ingestion": {
+          "type": "string",
+          "enum": [
+            "relay_ingested"
+          ]
+        },
+        "event": {
+          "type": "object",
+          "properties": {
+            "event_receipt_id": {
+              "type": "string"
+            },
+            "event_id": {
+              "type": "string"
+            },
+            "return_id": {
+              "type": "string"
+            },
+            "sequence": {
+              "type": "integer"
+            },
+            "payload_sha256": {
+              "type": "string"
+            },
+            "plan_id": {
+              "type": "string"
+            },
+            "revision": {
+              "type": "integer"
+            },
+            "origin_binding_id": {
+              "type": "string"
+            },
+            "local_submission_id": {
+              "type": "string"
+            },
+            "approved_material_sha256": {
+              "type": "string"
+            },
+            "core_state": {
+              "type": "string",
+              "enum": [
+                "PUBLISHED_BACKLOG",
+                "RUNNING",
+                "HUMAN_BLOCKER",
+                "READY_FOR_HUMAN_REVIEW",
+                "CANCELLED",
+                "LATE_AFTER_CANCEL",
+                "OUTCOME_UNKNOWN",
+                "RETRYABLE_ERROR",
+                "RECONCILIATION_REQUIRED",
+                "REPAIR_REQUIRED",
+                "HELD"
+              ]
+            },
+            "ingested_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "notification": {
+              "type": "string",
+              "enum": [
+                "queued",
+                "none"
+              ]
+            },
+            "callback_state": {
+              "type": "string"
+            },
+            "callback_receipt": {
+              "type": "string"
+            },
+            "original_entry_consumption": {
+              "type": "string",
+              "enum": [
+                "unverified"
+              ]
+            },
+            "user_visibility": {
+              "type": "string",
+              "enum": [
+                "unverified"
+              ]
+            }
+          },
+          "required": [
+            "event_receipt_id",
+            "event_id",
+            "return_id",
+            "sequence",
+            "payload_sha256",
+            "plan_id",
+            "revision",
+            "origin_binding_id",
+            "local_submission_id",
+            "approved_material_sha256",
+            "core_state",
+            "ingested_at",
+            "notification",
+            "callback_state",
+            "callback_receipt",
+            "original_entry_consumption",
+            "user_visibility"
+          ],
+          "additionalProperties": false
+        },
+        "notification": {
+          "type": "string",
+          "enum": [
+            "queued",
+            "none"
+          ]
+        },
+        "execution_authority": {
+          "const": false
+        }
+      },
+      "required": [
+        "contract_version",
+        "accepted",
+        "duplicate",
+        "ingestion",
+        "event",
+        "execution_authority"
+      ],
+      "additionalProperties": false
+    },
+    "event_reconcile": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "contract_version": {
+              "type": "string",
+              "enum": [
+                "1.1"
+              ]
+            },
+            "found": {
+              "const": true
+            },
+            "event": {
+              "type": "object",
+              "properties": {
+                "event_receipt_id": {
+                  "type": "string"
+                },
+                "event_id": {
+                  "type": "string"
+                },
+                "return_id": {
+                  "type": "string"
+                },
+                "sequence": {
+                  "type": "integer"
+                },
+                "payload_sha256": {
+                  "type": "string"
+                },
+                "plan_id": {
+                  "type": "string"
+                },
+                "revision": {
+                  "type": "integer"
+                },
+                "origin_binding_id": {
+                  "type": "string"
+                },
+                "local_submission_id": {
+                  "type": "string"
+                },
+                "approved_material_sha256": {
+                  "type": "string"
+                },
+                "core_state": {
+                  "type": "string",
+                  "enum": [
+                    "PUBLISHED_BACKLOG",
+                    "RUNNING",
+                    "HUMAN_BLOCKER",
+                    "READY_FOR_HUMAN_REVIEW",
+                    "CANCELLED",
+                    "LATE_AFTER_CANCEL",
+                    "OUTCOME_UNKNOWN",
+                    "RETRYABLE_ERROR",
+                    "RECONCILIATION_REQUIRED",
+                    "REPAIR_REQUIRED",
+                    "HELD"
+                  ]
+                },
+                "ingested_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "notification": {
+                  "type": "string",
+                  "enum": [
+                    "queued",
+                    "none"
+                  ]
+                },
+                "callback_state": {
+                  "type": "string"
+                },
+                "callback_receipt": {
+                  "type": "string"
+                },
+                "original_entry_consumption": {
+                  "type": "string",
+                  "enum": [
+                    "unverified"
+                  ]
+                },
+                "user_visibility": {
+                  "type": "string",
+                  "enum": [
+                    "unverified"
+                  ]
+                }
+              },
+              "required": [
+                "event_receipt_id",
+                "event_id",
+                "return_id",
+                "sequence",
+                "payload_sha256",
+                "plan_id",
+                "revision",
+                "origin_binding_id",
+                "local_submission_id",
+                "approved_material_sha256",
+                "core_state",
+                "ingested_at",
+                "notification",
+                "callback_state",
+                "callback_receipt",
+                "original_entry_consumption",
+                "user_visibility"
+              ],
+              "additionalProperties": false
+            },
+            "execution_authority": {
+              "const": false
+            }
+          },
+          "required": [
+            "contract_version",
+            "found",
+            "event",
+            "execution_authority"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "contract_version": {
+              "const": "1.1"
+            },
+            "found": {
+              "const": false
+            },
+            "event": {
+              "type": "null"
+            },
+            "execution_authority": {
+              "const": false
+            }
+          },
+          "required": [
+            "contract_version",
+            "found",
+            "event",
+            "execution_authority"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "delivery_claim": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "contract_version": {
+              "type": "string",
+              "enum": [
+                "1.1"
+              ]
+            },
+            "delivery": {
+              "type": "object",
+              "properties": {
+                "delivery_id": {
+                  "type": "string"
+                },
+                "attempt_id": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "headers": {
+                  "type": "object",
+                  "properties": {
+                    "Content-Type": {
+                      "type": "string"
+                    },
+                    "webhook-id": {
+                      "type": "string"
+                    },
+                    "webhook-timestamp": {
+                      "type": "string"
+                    },
+                    "webhook-signature": {
+                      "type": "string"
+                    },
+                    "X-MCP-Subscription-Id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "Content-Type",
+                    "webhook-id",
+                    "webhook-timestamp",
+                    "webhook-signature",
+                    "X-MCP-Subscription-Id"
+                  ],
+                  "additionalProperties": false
+                },
+                "body": {
+                  "type": "string"
+                },
+                "expires_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "verification",
+                    "event"
+                  ]
+                },
+                "binding": {
+                  "type": "object",
+                  "properties": {
+                    "owner_binding": {
+                      "type": "string"
+                    },
+                    "agent_id": {
+                      "type": "string"
+                    },
+                    "subscription_id": {
+                      "type": "string"
+                    },
+                    "plan_id": {
+                      "type": "string"
+                    },
+                    "event_name": {
+                      "type": "string"
+                    },
+                    "event_id": {
+                      "type": "string"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "verification",
+                        "event"
+                      ]
+                    },
+                    "job_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "origin_binding_id": {
+                      "type": "string"
+                    },
+                    "origin_verified": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "owner_binding",
+                    "agent_id",
+                    "subscription_id",
+                    "plan_id",
+                    "event_name",
+                    "event_id",
+                    "kind",
+                    "job_id",
+                    "origin_binding_id",
+                    "origin_verified"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "delivery_id",
+                "attempt_id",
+                "url",
+                "headers",
+                "body",
+                "expires_at",
+                "kind",
+                "binding"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "contract_version",
+            "delivery"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "contract_version": {
+              "const": "1.1"
+            },
+            "delivery": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "contract_version",
+            "delivery"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "delivery_report": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "type": "string",
+          "enum": [
+            "1.1"
+          ]
+        },
+        "delivery_id": {
+          "type": "string"
+        },
+        "attempt_id": {
+          "type": "string"
+        },
+        "report_receipt_id": {
+          "type": "string"
+        },
+        "duplicate": {
+          "type": "boolean"
+        },
+        "received": {
+          "type": "boolean"
+        },
+        "state": {
+          "type": "string"
+        },
+        "receipt": {
+          "type": "string",
+          "enum": [
+            "webhook_received",
+            "unconfirmed"
+          ]
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 599
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "timeout",
+                "dns_denied",
+                "tls_failed",
+                "redirect_denied",
+                "network_error",
+                "outcome_unknown",
+                "response_too_large",
+                "expired",
+                "invalid_envelope"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reported_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "applied": {
+          "type": "boolean"
+        },
+        "original_entry_consumption": {
+          "type": "string",
+          "enum": [
+            "unverified"
+          ]
+        },
+        "user_visibility": {
+          "type": "string",
+          "enum": [
+            "unverified"
+          ]
+        }
+      },
+      "required": [
+        "contract_version",
+        "delivery_id",
+        "attempt_id",
+        "report_receipt_id",
+        "duplicate",
+        "received",
+        "state",
+        "receipt",
+        "status",
+        "error",
+        "reported_at",
+        "applied",
+        "original_entry_consumption",
+        "user_visibility"
+      ],
+      "additionalProperties": false
+    },
+    "delivery_reconcile": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "type": "string",
+          "enum": [
+            "1.1"
+          ]
+        },
+        "delivery_id": {
+          "type": "string"
+        },
+        "attempt_id": {
+          "type": "string"
+        },
+        "binding": {
+          "type": "object",
+          "properties": {
+            "agent_id": {
+              "type": "string"
+            },
+            "event_id": {
+              "type": "string"
+            },
+            "event_name": {
+              "type": "string"
+            },
+            "job_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "verification",
+                "event"
+              ]
+            },
+            "origin_binding_id": {
+              "type": "string"
+            },
+            "origin_verified": {
+              "type": "boolean"
+            },
+            "owner_binding": {
+              "type": "string"
+            },
+            "plan_id": {
+              "type": "string"
+            },
+            "subscription_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "agent_id",
+            "event_id",
+            "event_name",
+            "job_id",
+            "kind",
+            "origin_binding_id",
+            "origin_verified",
+            "owner_binding",
+            "plan_id",
+            "subscription_id"
+          ],
+          "additionalProperties": false
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expired": {
+          "type": "boolean"
+        },
+        "is_current_attempt": {
+          "type": "boolean"
+        },
+        "current_delivery_state": {
+          "type": "string"
+        },
+        "report": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "contract_version": {
+                  "type": "string",
+                  "enum": [
+                    "1.1"
+                  ]
+                },
+                "delivery_id": {
+                  "type": "string"
+                },
+                "attempt_id": {
+                  "type": "string"
+                },
+                "report_receipt_id": {
+                  "type": "string"
+                },
+                "duplicate": {
+                  "type": "boolean"
+                },
+                "received": {
+                  "type": "boolean"
+                },
+                "state": {
+                  "type": "string"
+                },
+                "receipt": {
+                  "type": "string",
+                  "enum": [
+                    "webhook_received",
+                    "unconfirmed"
+                  ]
+                },
+                "status": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 100,
+                      "maximum": 599
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "error": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "timeout",
+                        "dns_denied",
+                        "tls_failed",
+                        "redirect_denied",
+                        "network_error",
+                        "outcome_unknown",
+                        "response_too_large",
+                        "expired",
+                        "invalid_envelope"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "reported_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "applied": {
+                  "type": "boolean"
+                },
+                "original_entry_consumption": {
+                  "type": "string",
+                  "enum": [
+                    "unverified"
+                  ]
+                },
+                "user_visibility": {
+                  "type": "string",
+                  "enum": [
+                    "unverified"
+                  ]
+                }
+              },
+              "required": [
+                "contract_version",
+                "delivery_id",
+                "attempt_id",
+                "report_receipt_id",
+                "duplicate",
+                "received",
+                "state",
+                "receipt",
+                "status",
+                "error",
+                "reported_at",
+                "applied",
+                "original_entry_consumption",
+                "user_visibility"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "transport_outcome": {
+          "type": "string",
+          "enum": [
+            "unconfirmed",
+            "webhook_received"
+          ]
+        },
+        "execution_authority": {
+          "const": false
+        }
+      },
+      "required": [
+        "contract_version",
+        "delivery_id",
+        "attempt_id",
+        "binding",
+        "expires_at",
+        "expired",
+        "is_current_attempt",
+        "current_delivery_state",
+        "report",
+        "transport_outcome",
+        "execution_authority"
+      ],
+      "additionalProperties": false
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "error",
+        "message"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "transport_error_enum": [
+    "timeout",
+    "dns_denied",
+    "tls_failed",
+    "redirect_denied",
+    "network_error",
+    "outcome_unknown",
+    "response_too_large",
+    "expired",
+    "invalid_envelope"
+  ]
+}

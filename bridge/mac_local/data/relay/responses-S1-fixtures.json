@@ -1,0 +1,943 @@
+{
+  "contract_version": "1.1",
+  "supplement": "S1",
+  "qualification": "Actual outputs from synthetic isolated SQLite/WebCrypto author fixtures; no production identities, approvals, keys or credentials. Not end-to-end acceptance.",
+  "examples": {
+    "claim_empty": {
+      "request": {},
+      "response": {
+        "contract_version": "1.1",
+        "job": null
+      }
+    },
+    "verification_delivery_claim": {
+      "request": {},
+      "response": {
+        "contract_version": "1.1",
+        "delivery": {
+          "delivery_id": "verify_fb3c4e2c-933f-47d9-95a0-de809f7706d3",
+          "attempt_id": "96c6eea4-fa1b-4189-b46f-83d953eabe78",
+          "url": "https://callback.example.test/events/chat-one",
+          "headers": {
+            "Content-Type": "application/json",
+            "webhook-id": "verify_fb3c4e2c-933f-47d9-95a0-de809f7706d3",
+            "webhook-timestamp": "1791072000",
+            "webhook-signature": "v1,UrLulDr2QXdyA4F7vgaFE9bCwYzFt3WiT5lDkqiSedo=",
+            "X-MCP-Subscription-Id": "sub_97071cb8d9703ce6632c4ed2a2d85096f69783c09817960ed58c89d313a91404"
+          },
+          "body": "{\"type\":\"verification\",\"challenge\":\"62672b57-f5d0-4ee2-bfd6-c5d0d65a7bc98a38eb59-0d98-4c15-9823-e7405a2d6e4b\"}",
+          "expires_at": "2026-10-04T00:00:12.000Z",
+          "kind": "verification",
+          "binding": {
+            "owner_binding": "alice",
+            "agent_id": "mac_a",
+            "subscription_id": "sub_97071cb8d9703ce6632c4ed2a2d85096f69783c09817960ed58c89d313a91404",
+            "plan_id": "plan_ed056e79-27ac-46b0-890c-8244f119a2a5",
+            "event_name": "engineering.attention",
+            "event_id": "verify_fb3c4e2c-933f-47d9-95a0-de809f7706d3",
+            "kind": "verification",
+            "job_id": null,
+            "origin_binding_id": "sub_97071cb8d9703ce6632c4ed2a2d85096f69783c09817960ed58c89d313a91404",
+            "origin_verified": false
+          }
+        }
+      },
+      "note": "No approval/job/import exists at this point."
+    },
+    "verification_receipt_before_report": {
+      "request": {
+        "delivery_id": "verify_fb3c4e2c-933f-47d9-95a0-de809f7706d3",
+        "attempt_id": "96c6eea4-fa1b-4189-b46f-83d953eabe78"
+      },
+      "response": {
+        "contract_version": "1.1",
+        "delivery_id": "verify_fb3c4e2c-933f-47d9-95a0-de809f7706d3",
+        "attempt_id": "96c6eea4-fa1b-4189-b46f-83d953eabe78",
+        "binding": {
+          "agent_id": "mac_a",
+          "event_id": "verify_fb3c4e2c-933f-47d9-95a0-de809f7706d3",
+          "event_name": "engineering.attention",
+          "job_id": null,
+          "kind": "verification",
+          "origin_binding_id": "sub_97071cb8d9703ce6632c4ed2a2d85096f69783c09817960ed58c89d313a91404",
+          "origin_verified": false,
+          "owner_binding": "alice",
+          "plan_id": "plan_ed056e79-27ac-46b0-890c-8244f119a2a5",
+          "subscription_id": "sub_97071cb8d9703ce6632c4ed2a2d85096f69783c09817960ed58c89d313a91404"
+        },
+        "expires_at": "2026-10-04T00:00:12.000Z",
+        "expired": false,
+        "is_current_attempt": true,
+        "current_delivery_state": "inflight",
+        "report": null,
+        "transport_outcome": "unconfirmed",
+        "execution_authority": false
+      }
+    },
+    "verification_report": {
+      "request": {
+        "delivery_id": "verify_fb3c4e2c-933f-47d9-95a0-de809f7706d3",
+        "attempt_id": "96c6eea4-fa1b-4189-b46f-83d953eabe78",
+        "status": 200,
+        "challenge": "62672b57-f5d0-4ee2-bfd6-c5d0d65a7bc98a38eb59-0d98-4c15-9823-e7405a2d6e4b"
+      },
+      "response": {
+        "contract_version": "1.1",
+        "delivery_id": "verify_fb3c4e2c-933f-47d9-95a0-de809f7706d3",
+        "attempt_id": "96c6eea4-fa1b-4189-b46f-83d953eabe78",
+        "report_receipt_id": "report_96c6eea4-fa1b-4189-b46f-83d953eabe78",
+        "duplicate": false,
+        "received": true,
+        "state": "webhook_received",
+        "receipt": "webhook_received",
+        "status": 200,
+        "error": null,
+        "reported_at": "2026-10-04T00:00:00.000Z",
+        "applied": true,
+        "original_entry_consumption": "unverified",
+        "user_visibility": "unverified"
+      }
+    },
+    "claim": {
+      "request": {},
+      "response": {
+        "contract_version": "1.1",
+        "job": {
+          "acceptance_criteria": [
+            "Synthetic test passes ✅"
+          ],
+          "approval": {
+            "approval_id": "approval_4d5a57ad9a83c24d2688ddac21d28b100edc3676996c6fd59d83476cc0d1285c",
+            "approved_at": "2026-10-04T00:00:00.000Z",
+            "approved_material_sha256": "1dc6bbe053da5fe571505ef3b6167bf9cb41c70963e0dbdf97efb16e4832e3ce",
+            "explicit_command": "aios-submit",
+            "origin_binding_id": "sub_97071cb8d9703ce6632c4ed2a2d85096f69783c09817960ed58c89d313a91404",
+            "owner_binding": "alice",
+            "plan_id": "plan_ed056e79-27ac-46b0-890c-8244f119a2a5",
+            "plan_sha256": "ea701cb7721968418d23ec8b5a22aa2e1fa447aad256766e1f4e538e66c4353c",
+            "revision": 1,
+            "role": "user",
+            "scope_sha256": "9600438d3e8e5dc86c3449f292e8c5159634cfc2e2f0522eda83c00a1ff810fd",
+            "source": "CLOUD_CLIENT_ATTESTATION",
+            "spec_sha256": "53271ce19dfccdc4bd163239c4b3598815d218cda4787b5c83808c14cb54d476"
+          },
+          "approved_material": {
+            "actions": [
+              "publish",
+              "execute"
+            ],
+            "cancel_policy": "WITHDRAW_UNSTARTED_RECONCILE_STARTED",
+            "discussion": {
+              "acceptance_criteria": [
+                "Synthetic test passes ✅"
+              ],
+              "constraints": [
+                "Use synthetic data only."
+              ],
+              "decisions": [],
+              "goal": "Add a bounded fixture check / 添加测试",
+              "non_goals": [
+                "No real provider calls."
+              ],
+              "open_questions": [],
+              "title": "Synthetic fixture check"
+            },
+            "final_boundary": "READY_FOR_HUMAN_REVIEW",
+            "limits": {
+              "objects": 1,
+              "runs": null
+            },
+            "outline": [
+              "Implement the approved fixture check.",
+              "Run the isolated acceptance test."
+            ],
+            "renderer": 1,
+            "schema": 1,
+            "target": {
+              "folder": null,
+              "mode": "registered",
+              "project_ref": "synthetic/demo"
+            }
+          },
+          "approved_material_sha256": "1dc6bbe053da5fe571505ef3b6167bf9cb41c70963e0dbdf97efb16e4832e3ce",
+          "contract_version": "1.1",
+          "documents": {
+            "plan": "# Implementation plan: Synthetic fixture check\n\n## Agreed steps\n\n1. Implement the approved fixture check.\n2. Run the isolated acceptance test.\n\n## Acceptance checks\n\n- Synthetic test passes ✅\n\n## Non-goals\n\n- No real provider calls.\n\n## Unresolved questions\n\nNone recorded.\n",
+            "spec": "# Synthetic fixture check\n\n## Goal\n\nAdd a bounded fixture check / 添加测试\n\n## Constraints\n\n- Use synthetic data only.\n\n## Acceptance criteria\n\n- Synthetic test passes ✅\n\n## Non-goals\n\n- No real provider calls.\n\n## Decisions\n\nNone recorded.\n\n## Open questions\n\nNone recorded.\n"
+          },
+          "import_key": "job_90c492c275cc1ad34b806366cdc5f0f50199c56775ebd1e5e73dda2256ade8d5",
+          "job_id": "job_90c492c275cc1ad34b806366cdc5f0f50199c56775ebd1e5e73dda2256ade8d5",
+          "origin_binding_id": "sub_97071cb8d9703ce6632c4ed2a2d85096f69783c09817960ed58c89d313a91404",
+          "plan_id": "plan_ed056e79-27ac-46b0-890c-8244f119a2a5",
+          "plan_sha256": "ea701cb7721968418d23ec8b5a22aa2e1fa447aad256766e1f4e538e66c4353c",
+          "project_ref": "synthetic/demo",
+          "revision": 1,
+          "scope": "Add a bounded fixture check / 添加测试",
+          "scope_sha256": "9600438d3e8e5dc86c3449f292e8c5159634cfc2e2f0522eda83c00a1ff810fd",
+          "spec_sha256": "53271ce19dfccdc4bd163239c4b3598815d218cda4787b5c83808c14cb54d476"
+        },
+        "lease": {
+          "token": "8fd6b16d-4705-415a-85fd-4eaadebe01e19c4217ec-fcf5-48f7-8e1c-4dc8d72e8647",
+          "expires_at": "2026-10-04T00:01:30.000Z",
+          "generation": 1
+        },
+        "cancel_requested": false,
+        "lease_generation": 1,
+        "control_generation": 0,
+        "execution_authority": false,
+        "requires_confirmed_ack": true
+      }
+    },
+    "claim_duplicate_while_leased": {
+      "request": {},
+      "response": {
+        "contract_version": "1.1",
+        "job": null
+      }
+    },
+    "reconcile_before_ack": {
+      "request": {
+        "job_id": "job_90c492c275cc1ad34b806366cdc5f0f50199c56775ebd1e5e73dda2256ade8d5"
+      },
+      "response": {
+        "contract_version": "1.1",
+        "job_id": "job_90c492c275cc1ad34b806366cdc5f0f50199c56775ebd1e5e73dda2256ade8d5",
+        "import_key": "job_90c492c275cc1ad34b806366cdc5f0f50199c56775ebd1e5e73dda2256ade8d5",
+        "state": "claimed",
+        "local_run_id": null,
+        "generation": 1,
+        "lease_expired": false,
+        "cancel_requested": false,
+        "scope_sha256": "9600438d3e8e5dc86c3449f292e8c5159634cfc2e2f0522eda83c00a1ff810fd",
+        "revision": 1,
+        "local_submission_id": null,
+        "import_sha256": null,
+        "target_mapping_version": null,
+        "local_document_revision": null,
+        "approved_material_sha256": "1dc6bbe053da5fe571505ef3b6167bf9cb41c70963e0dbdf97efb16e4832e3ce",
+        "spec_sha256": "53271ce19dfccdc4bd163239c4b3598815d218cda4787b5c83808c14cb54d476",
+        "plan_sha256": "ea701cb7721968418d23ec8b5a22aa2e1fa447aad256766e1f4e538e66c4353c",
+        "approval_id": "approval_4d5a57ad9a83c24d2688ddac21d28b100edc3676996c6fd59d83476cc0d1285c",
+        "origin_binding_id": "sub_97071cb8d9703ce6632c4ed2a2d85096f69783c09817960ed58c89d313a91404",
+        "lease_generation": 1,
+        "control_generation": 0,
+        "core_state": null,
+        "execution_authority": false
+      }
+    },
+    "heartbeat_before_ack": {
+      "request": {
+        "job_id": "job_90c492c275cc1ad34b806366cdc5f0f50199c56775ebd1e5e73dda2256ade8d5",
+        "lease_token": "8fd6b16d-4705-415a-85fd-4eaadebe01e19c4217ec-fcf5-48f7-8e1c-4dc8d72e8647",
+        "lease_generation": 1,
+        "control_generation": 0
+      },
+      "response": {
+        "contract_version": "1.1",
+        "state": "claimed",
+        "cancel_requested": false,
+        "lease_expires_at": "2026-10-04T00:01:30.000Z",
+        "lease_generation": 1,
+        "control_generation": 0,
+        "core_state": null,
+        "execution_authority": false
+      }
+    },
+    "ack": {
+      "request": {
+        "job_id": "job_90c492c275cc1ad34b806366cdc5f0f50199c56775ebd1e5e73dda2256ade8d5",
+        "import_key": "job_90c492c275cc1ad34b806366cdc5f0f50199c56775ebd1e5e73dda2256ade8d5",
+        "lease_token": "8fd6b16d-4705-415a-85fd-4eaadebe01e19c4217ec-fcf5-48f7-8e1c-4dc8d72e8647",
+        "lease_generation": 1,
+        "control_generation": 0,
+        "local_run_id": "fixture-submission",
+        "target_mapping_version": "fixture-map-v1",
+        "local_document_revision": 1,
+        "approved_material_sha256": "1dc6bbe053da5fe571505ef3b6167bf9cb41c70963e0dbdf97efb16e4832e3ce",
+        "import_sha256": "d2b3b0e164fff3105bfcef04e6d0dcd72036843866a2d5b42dfef4977c82aa55"
+      },
+      "response": {
+        "contract_version": "1.1",
+        "state": "running",
+        "local_submission_id": "fixture-submission",
+        "import_sha256": "d2b3b0e164fff3105bfcef04e6d0dcd72036843866a2d5b42dfef4977c82aa55",
+        "approved_material_sha256": "1dc6bbe053da5fe571505ef3b6167bf9cb41c70963e0dbdf97efb16e4832e3ce",
+        "lease_generation": 1,
+        "control_generation": 0,
+        "ingestion": "import_acknowledged",
+        "execution_authority": false,
+        "requires_current_heartbeat_and_local_gates": true
+      }
+    },
+    "ack_duplicate": {
+      "request": {
+        "job_id": "job_90c492c275cc1ad34b806366cdc5f0f50199c56775ebd1e5e73dda2256ade8d5",
+        "import_key": "job_90c492c275cc1ad34b806366cdc5f0f50199c56775ebd1e5e73dda2256ade8d5",
+        "lease_token": "8fd6b16d-4705-415a-85fd-4eaadebe01e19c4217ec-fcf5-48f7-8e1c-4dc8d72e8647",
+        "lease_generation": 1,
+        "control_generation": 0,
+        "local_run_id": "fixture-submission",
+        "target_mapping_version": "fixture-map-v1",
+        "local_document_revision": 1,
+        "approved_material_sha256": "1dc6bbe053da5fe571505ef3b6167bf9cb41c70963e0dbdf97efb16e4832e3ce",
+        "import_sha256": "d2b3b0e164fff3105bfcef04e6d0dcd72036843866a2d5b42dfef4977c82aa55"
+      },
+      "response": {
+        "contract_version": "1.1",
+        "state": "running",
+        "local_submission_id": "fixture-submission",
+        "import_sha256": "d2b3b0e164fff3105bfcef04e6d0dcd72036843866a2d5b42dfef4977c82aa55",
+        "approved_material_sha256": "1dc6bbe053da5fe571505ef3b6167bf9cb41c70963e0dbdf97efb16e4832e3ce",
+        "lease_generation": 1,
+        "control_generation": 0,
+        "ingestion": "import_acknowledged",
+        "execution_authority": false,
+        "requires_current_heartbeat_and_local_gates": true
+      }
+    },
+    "reconcile": {
+      "request": {
+        "job_id": "job_90c492c275cc1ad34b806366cdc5f0f50199c56775ebd1e5e73dda2256ade8d5"
+      },
+      "response": {
+        "contract_version": "1.1",
+        "job_id": "job_90c492c275cc1ad34b806366cdc5f0f50199c56775ebd1e5e73dda2256ade8d5",
+        "import_key": "job_90c492c275cc1ad34b806366cdc5f0f50199c56775ebd1e5e73dda2256ade8d5",
+        "state": "running",
+        "local_run_id": "fixture-submission",
+        "generation": 1,
+        "lease_expired": false,
+        "cancel_requested": false,
+        "scope_sha256": "9600438d3e8e5dc86c3449f292e8c5159634cfc2e2f0522eda83c00a1ff810fd",
+        "revision": 1,
+        "local_submission_id": "fixture-submission",
+        "import_sha256": "d2b3b0e164fff3105bfcef04e6d0dcd72036843866a2d5b42dfef4977c82aa55",
+        "target_mapping_version": "fixture-map-v1",
+        "local_document_revision": 1,
+        "approved_material_sha256": "1dc6bbe053da5fe571505ef3b6167bf9cb41c70963e0dbdf97efb16e4832e3ce",
+        "spec_sha256": "53271ce19dfccdc4bd163239c4b3598815d218cda4787b5c83808c14cb54d476",
+        "plan_sha256": "ea701cb7721968418d23ec8b5a22aa2e1fa447aad256766e1f4e538e66c4353c",
+        "approval_id": "approval_4d5a57ad9a83c24d2688ddac21d28b100edc3676996c6fd59d83476cc0d1285c",
+        "origin_binding_id": "sub_97071cb8d9703ce6632c4ed2a2d85096f69783c09817960ed58c89d313a91404",
+        "lease_generation": 1,
+        "control_generation": 0,
+        "core_state": null,
+        "execution_authority": false
+      }
+    },
+    "heartbeat": {
+      "request": {
+        "job_id": "job_90c492c275cc1ad34b806366cdc5f0f50199c56775ebd1e5e73dda2256ade8d5",
+        "lease_token": "8fd6b16d-4705-415a-85fd-4eaadebe01e19c4217ec-fcf5-48f7-8e1c-4dc8d72e8647",
+        "lease_generation": 1,
+        "control_generation": 0
+      },
+      "response": {
+        "contract_version": "1.1",
+        "state": "running",
+        "cancel_requested": false,
+        "lease_expires_at": "2026-10-04T00:01:30.000Z",
+        "lease_generation": 1,
+        "control_generation": 0,
+        "core_state": null,
+        "execution_authority": "subject_to_existing_local_gates"
+      }
+    },
+    "events": {
+      "request": {
+        "job_id": "job_90c492c275cc1ad34b806366cdc5f0f50199c56775ebd1e5e73dda2256ade8d5",
+        "plan_id": "plan_ed056e79-27ac-46b0-890c-8244f119a2a5",
+        "lease_token": "8fd6b16d-4705-415a-85fd-4eaadebe01e19c4217ec-fcf5-48f7-8e1c-4dc8d72e8647",
+        "lease_generation": 1,
+        "control_generation": 0,
+        "event_id": "event-1",
+        "return_id": "return-1",
+        "sequence": 1,
+        "type": "blocked.user",
+        "summary": "Synthetic minimal summary",
+        "core_state": "HUMAN_BLOCKER",
+        "local_submission_id": "fixture-submission",
+        "approved_material_sha256": "1dc6bbe053da5fe571505ef3b6167bf9cb41c70963e0dbdf97efb16e4832e3ce",
+        "revision": 1,
+        "origin_binding_id": "sub_97071cb8d9703ce6632c4ed2a2d85096f69783c09817960ed58c89d313a91404",
+        "evidence_only": false,
+        "blocker_kind": "decision",
+        "payload_sha256": "199e247ff18dd7556afd9998fc7f17cb5b6c0935f74b3534d995e1b0783ff46e"
+      },
+      "response": {
+        "contract_version": "1.1",
+        "accepted": true,
+        "duplicate": false,
+        "ingestion": "relay_ingested",
+        "event": {
+          "event_receipt_id": "evt_09f40be973e5592c08607cbfcfde84f9cf31a242a552306b51700486d7c97786",
+          "event_id": "event-1",
+          "return_id": "return-1",
+          "sequence": 1,
+          "payload_sha256": "199e247ff18dd7556afd9998fc7f17cb5b6c0935f74b3534d995e1b0783ff46e",
+          "plan_id": "plan_ed056e79-27ac-46b0-890c-8244f119a2a5",
+          "revision": 1,
+          "origin_binding_id": "sub_97071cb8d9703ce6632c4ed2a2d85096f69783c09817960ed58c89d313a91404",
+          "local_submission_id": "fixture-submission",
+          "approved_material_sha256": "1dc6bbe053da5fe571505ef3b6167bf9cb41c70963e0dbdf97efb16e4832e3ce",
+          "core_state": "HUMAN_BLOCKER",
+          "ingested_at": "2026-10-04T00:00:00.000Z",
+          "notification": "queued",
+          "callback_state": "ready",
+          "callback_receipt": "unconfirmed",
+          "original_entry_consumption": "unverified",
+          "user_visibility": "unverified"
+        },
+        "notification": "queued",
+        "execution_authority": false
+      }
+    },
+    "events_duplicate": {
+      "request": {
+        "job_id": "job_90c492c275cc1ad34b806366cdc5f0f50199c56775ebd1e5e73dda2256ade8d5",
+        "plan_id": "plan_ed056e79-27ac-46b0-890c-8244f119a2a5",
+        "lease_token": "8fd6b16d-4705-415a-85fd-4eaadebe01e19c4217ec-fcf5-48f7-8e1c-4dc8d72e8647",
+        "lease_generation": 1,
+        "control_generation": 0,
+        "event_id": "event-1",
+        "return_id": "return-1",
+        "sequence": 1,
+        "type": "blocked.user",
+        "summary": "Synthetic minimal summary",
+        "core_state": "HUMAN_BLOCKER",
+        "local_submission_id": "fixture-submission",
+        "approved_material_sha256": "1dc6bbe053da5fe571505ef3b6167bf9cb41c70963e0dbdf97efb16e4832e3ce",
+        "revision": 1,
+        "origin_binding_id": "sub_97071cb8d9703ce6632c4ed2a2d85096f69783c09817960ed58c89d313a91404",
+        "evidence_only": false,
+        "blocker_kind": "decision",
+        "payload_sha256": "199e247ff18dd7556afd9998fc7f17cb5b6c0935f74b3534d995e1b0783ff46e"
+      },
+      "response": {
+        "contract_version": "1.1",
+        "accepted": true,
+        "duplicate": true,
+        "ingestion": "relay_ingested",
+        "event": {
+          "event_receipt_id": "evt_09f40be973e5592c08607cbfcfde84f9cf31a242a552306b51700486d7c97786",
+          "event_id": "event-1",
+          "return_id": "return-1",
+          "sequence": 1,
+          "payload_sha256": "199e247ff18dd7556afd9998fc7f17cb5b6c0935f74b3534d995e1b0783ff46e",
+          "plan_id": "plan_ed056e79-27ac-46b0-890c-8244f119a2a5",
+          "revision": 1,
+          "origin_binding_id": "sub_97071cb8d9703ce6632c4ed2a2d85096f69783c09817960ed58c89d313a91404",
+          "local_submission_id": "fixture-submission",
+          "approved_material_sha256": "1dc6bbe053da5fe571505ef3b6167bf9cb41c70963e0dbdf97efb16e4832e3ce",
+          "core_state": "HUMAN_BLOCKER",
+          "ingested_at": "2026-10-04T00:00:00.000Z",
+          "notification": "queued",
+          "callback_state": "ready",
+          "callback_receipt": "unconfirmed",
+          "original_entry_consumption": "unverified",
+          "user_visibility": "unverified"
+        },
+        "execution_authority": false
+      }
+    },
+    "event_reconcile_missing": {
+      "request": {
+        "job_id": "job_90c492c275cc1ad34b806366cdc5f0f50199c56775ebd1e5e73dda2256ade8d5",
+        "event_id": "not-ingested"
+      },
+      "response": {
+        "contract_version": "1.1",
+        "found": false,
+        "event": null,
+        "execution_authority": false
+      }
+    },
+    "event_reconcile": {
+      "request": {
+        "job_id": "job_90c492c275cc1ad34b806366cdc5f0f50199c56775ebd1e5e73dda2256ade8d5",
+        "event_id": "event-1"
+      },
+      "response": {
+        "contract_version": "1.1",
+        "found": true,
+        "event": {
+          "event_receipt_id": "evt_09f40be973e5592c08607cbfcfde84f9cf31a242a552306b51700486d7c97786",
+          "event_id": "event-1",
+          "return_id": "return-1",
+          "sequence": 1,
+          "payload_sha256": "199e247ff18dd7556afd9998fc7f17cb5b6c0935f74b3534d995e1b0783ff46e",
+          "plan_id": "plan_ed056e79-27ac-46b0-890c-8244f119a2a5",
+          "revision": 1,
+          "origin_binding_id": "sub_97071cb8d9703ce6632c4ed2a2d85096f69783c09817960ed58c89d313a91404",
+          "local_submission_id": "fixture-submission",
+          "approved_material_sha256": "1dc6bbe053da5fe571505ef3b6167bf9cb41c70963e0dbdf97efb16e4832e3ce",
+          "core_state": "HUMAN_BLOCKER",
+          "ingested_at": "2026-10-04T00:00:00.000Z",
+          "notification": "queued",
+          "callback_state": "ready",
+          "callback_receipt": "unconfirmed",
+          "original_entry_consumption": "unverified",
+          "user_visibility": "unverified"
+        },
+        "execution_authority": false
+      }
+    },
+    "delivery_claim": {
+      "request": {},
+      "response": {
+        "contract_version": "1.1",
+        "delivery": {
+          "delivery_id": "out_evt_09f40be973e5592c08607cbfcfde84f9cf31a242a552306b51700486d7c97786",
+          "attempt_id": "cfe2f458-5a15-48ba-9ba5-ae7d7b157ba3",
+          "url": "https://callback.example.test/events/chat-one",
+          "headers": {
+            "Content-Type": "application/json",
+            "webhook-id": "evt_09f40be973e5592c08607cbfcfde84f9cf31a242a552306b51700486d7c97786",
+            "webhook-timestamp": "1791072000",
+            "webhook-signature": "v1,rsArIX84w5UsAQjSambEx2a5hctrXyh4PzfbVZWLwPI=",
+            "X-MCP-Subscription-Id": "sub_97071cb8d9703ce6632c4ed2a2d85096f69783c09817960ed58c89d313a91404"
+          },
+          "body": "{\"eventId\":\"evt_09f40be973e5592c08607cbfcfde84f9cf31a242a552306b51700486d7c97786\",\"name\":\"engineering.attention\",\"timestamp\":\"2026-10-04T00:00:00.000Z\",\"data\":{\"job_id\":\"job_90c492c275cc1ad34b806366cdc5f0f50199c56775ebd1e5e73dda2256ade8d5\",\"plan_id\":\"plan_ed056e79-27ac-46b0-890c-8244f119a2a5\",\"revision\":1,\"origin_binding_id\":\"sub_97071cb8d9703ce6632c4ed2a2d85096f69783c09817960ed58c89d313a91404\",\"local_submission_id\":\"fixture-submission\",\"return_id\":\"return-1\",\"approved_material_sha256\":\"1dc6bbe053da5fe571505ef3b6167bf9cb41c70963e0dbdf97efb16e4832e3ce\",\"core_state\":\"HUMAN_BLOCKER\",\"type\":\"blocked.user\",\"summary\":\"Synthetic minimal summary\",\"blocker_kind\":\"decision\",\"payload_sha256\":\"199e247ff18dd7556afd9998fc7f17cb5b6c0935f74b3534d995e1b0783ff46e\"},\"cursor\":null}",
+          "expires_at": "2026-10-04T00:00:12.000Z",
+          "kind": "event",
+          "binding": {
+            "owner_binding": "alice",
+            "agent_id": "mac_a",
+            "subscription_id": "sub_97071cb8d9703ce6632c4ed2a2d85096f69783c09817960ed58c89d313a91404",
+            "plan_id": "plan_ed056e79-27ac-46b0-890c-8244f119a2a5",
+            "event_name": "engineering.attention",
+            "event_id": "evt_09f40be973e5592c08607cbfcfde84f9cf31a242a552306b51700486d7c97786",
+            "kind": "event",
+            "job_id": "job_90c492c275cc1ad34b806366cdc5f0f50199c56775ebd1e5e73dda2256ade8d5",
+            "origin_binding_id": "sub_97071cb8d9703ce6632c4ed2a2d85096f69783c09817960ed58c89d313a91404",
+            "origin_verified": true
+          }
+        }
+      }
+    },
+    "delivery_report_transient": {
+      "request": {
+        "delivery_id": "out_evt_09f40be973e5592c08607cbfcfde84f9cf31a242a552306b51700486d7c97786",
+        "attempt_id": "cfe2f458-5a15-48ba-9ba5-ae7d7b157ba3",
+        "status": 503
+      },
+      "response": {
+        "contract_version": "1.1",
+        "delivery_id": "out_evt_09f40be973e5592c08607cbfcfde84f9cf31a242a552306b51700486d7c97786",
+        "attempt_id": "cfe2f458-5a15-48ba-9ba5-ae7d7b157ba3",
+        "report_receipt_id": "report_cfe2f458-5a15-48ba-9ba5-ae7d7b157ba3",
+        "duplicate": false,
+        "received": false,
+        "state": "retry",
+        "receipt": "unconfirmed",
+        "status": 503,
+        "error": null,
+        "reported_at": "2026-10-04T00:00:00.000Z",
+        "applied": true,
+        "original_entry_consumption": "unverified",
+        "user_visibility": "unverified"
+      }
+    },
+    "delivery_claim_retry": {
+      "request": {},
+      "response": {
+        "contract_version": "1.1",
+        "delivery": {
+          "delivery_id": "out_evt_09f40be973e5592c08607cbfcfde84f9cf31a242a552306b51700486d7c97786",
+          "attempt_id": "4e71fdf6-108c-4e8e-bc3c-c84d724dc8a8",
+          "url": "https://callback.example.test/events/chat-one",
+          "headers": {
+            "Content-Type": "application/json",
+            "webhook-id": "evt_09f40be973e5592c08607cbfcfde84f9cf31a242a552306b51700486d7c97786",
+            "webhook-timestamp": "1791072003",
+            "webhook-signature": "v1,BYeBFGaj2SFc40rbfmk7qe4fVYNCG80fSNeS4rwOyRo=",
+            "X-MCP-Subscription-Id": "sub_97071cb8d9703ce6632c4ed2a2d85096f69783c09817960ed58c89d313a91404"
+          },
+          "body": "{\"eventId\":\"evt_09f40be973e5592c08607cbfcfde84f9cf31a242a552306b51700486d7c97786\",\"name\":\"engineering.attention\",\"timestamp\":\"2026-10-04T00:00:00.000Z\",\"data\":{\"job_id\":\"job_90c492c275cc1ad34b806366cdc5f0f50199c56775ebd1e5e73dda2256ade8d5\",\"plan_id\":\"plan_ed056e79-27ac-46b0-890c-8244f119a2a5\",\"revision\":1,\"origin_binding_id\":\"sub_97071cb8d9703ce6632c4ed2a2d85096f69783c09817960ed58c89d313a91404\",\"local_submission_id\":\"fixture-submission\",\"return_id\":\"return-1\",\"approved_material_sha256\":\"1dc6bbe053da5fe571505ef3b6167bf9cb41c70963e0dbdf97efb16e4832e3ce\",\"core_state\":\"HUMAN_BLOCKER\",\"type\":\"blocked.user\",\"summary\":\"Synthetic minimal summary\",\"blocker_kind\":\"decision\",\"payload_sha256\":\"199e247ff18dd7556afd9998fc7f17cb5b6c0935f74b3534d995e1b0783ff46e\"},\"cursor\":null}",
+          "expires_at": "2026-10-04T00:00:15.000Z",
+          "kind": "event",
+          "binding": {
+            "owner_binding": "alice",
+            "agent_id": "mac_a",
+            "subscription_id": "sub_97071cb8d9703ce6632c4ed2a2d85096f69783c09817960ed58c89d313a91404",
+            "plan_id": "plan_ed056e79-27ac-46b0-890c-8244f119a2a5",
+            "event_name": "engineering.attention",
+            "event_id": "evt_09f40be973e5592c08607cbfcfde84f9cf31a242a552306b51700486d7c97786",
+            "kind": "event",
+            "job_id": "job_90c492c275cc1ad34b806366cdc5f0f50199c56775ebd1e5e73dda2256ade8d5",
+            "origin_binding_id": "sub_97071cb8d9703ce6632c4ed2a2d85096f69783c09817960ed58c89d313a91404",
+            "origin_verified": true
+          }
+        }
+      }
+    },
+    "delivery_report_old_duplicate": {
+      "request": {
+        "delivery_id": "out_evt_09f40be973e5592c08607cbfcfde84f9cf31a242a552306b51700486d7c97786",
+        "attempt_id": "cfe2f458-5a15-48ba-9ba5-ae7d7b157ba3",
+        "status": 503
+      },
+      "response": {
+        "contract_version": "1.1",
+        "delivery_id": "out_evt_09f40be973e5592c08607cbfcfde84f9cf31a242a552306b51700486d7c97786",
+        "attempt_id": "cfe2f458-5a15-48ba-9ba5-ae7d7b157ba3",
+        "report_receipt_id": "report_cfe2f458-5a15-48ba-9ba5-ae7d7b157ba3",
+        "duplicate": true,
+        "received": false,
+        "state": "retry",
+        "receipt": "unconfirmed",
+        "status": 503,
+        "error": null,
+        "reported_at": "2026-10-04T00:00:00.000Z",
+        "applied": true,
+        "original_entry_consumption": "unverified",
+        "user_visibility": "unverified"
+      }
+    },
+    "delivery_reconcile_old_attempt": {
+      "request": {
+        "delivery_id": "out_evt_09f40be973e5592c08607cbfcfde84f9cf31a242a552306b51700486d7c97786",
+        "attempt_id": "cfe2f458-5a15-48ba-9ba5-ae7d7b157ba3"
+      },
+      "response": {
+        "contract_version": "1.1",
+        "delivery_id": "out_evt_09f40be973e5592c08607cbfcfde84f9cf31a242a552306b51700486d7c97786",
+        "attempt_id": "cfe2f458-5a15-48ba-9ba5-ae7d7b157ba3",
+        "binding": {
+          "agent_id": "mac_a",
+          "event_id": "evt_09f40be973e5592c08607cbfcfde84f9cf31a242a552306b51700486d7c97786",
+          "event_name": "engineering.attention",
+          "job_id": "job_90c492c275cc1ad34b806366cdc5f0f50199c56775ebd1e5e73dda2256ade8d5",
+          "kind": "event",
+          "origin_binding_id": "sub_97071cb8d9703ce6632c4ed2a2d85096f69783c09817960ed58c89d313a91404",
+          "origin_verified": true,
+          "owner_binding": "alice",
+          "plan_id": "plan_ed056e79-27ac-46b0-890c-8244f119a2a5",
+          "subscription_id": "sub_97071cb8d9703ce6632c4ed2a2d85096f69783c09817960ed58c89d313a91404"
+        },
+        "expires_at": "2026-10-04T00:00:12.000Z",
+        "expired": false,
+        "is_current_attempt": false,
+        "current_delivery_state": "inflight",
+        "report": {
+          "contract_version": "1.1",
+          "delivery_id": "out_evt_09f40be973e5592c08607cbfcfde84f9cf31a242a552306b51700486d7c97786",
+          "attempt_id": "cfe2f458-5a15-48ba-9ba5-ae7d7b157ba3",
+          "report_receipt_id": "report_cfe2f458-5a15-48ba-9ba5-ae7d7b157ba3",
+          "duplicate": false,
+          "received": false,
+          "state": "retry",
+          "receipt": "unconfirmed",
+          "status": 503,
+          "error": null,
+          "reported_at": "2026-10-04T00:00:00.000Z",
+          "applied": true,
+          "original_entry_consumption": "unverified",
+          "user_visibility": "unverified"
+        },
+        "transport_outcome": "unconfirmed",
+        "execution_authority": false
+      }
+    },
+    "delivery_report": {
+      "request": {
+        "delivery_id": "out_evt_09f40be973e5592c08607cbfcfde84f9cf31a242a552306b51700486d7c97786",
+        "attempt_id": "4e71fdf6-108c-4e8e-bc3c-c84d724dc8a8",
+        "status": 202
+      },
+      "response": {
+        "contract_version": "1.1",
+        "delivery_id": "out_evt_09f40be973e5592c08607cbfcfde84f9cf31a242a552306b51700486d7c97786",
+        "attempt_id": "4e71fdf6-108c-4e8e-bc3c-c84d724dc8a8",
+        "report_receipt_id": "report_4e71fdf6-108c-4e8e-bc3c-c84d724dc8a8",
+        "duplicate": false,
+        "received": true,
+        "state": "webhook_received",
+        "receipt": "webhook_received",
+        "status": 202,
+        "error": null,
+        "reported_at": "2026-10-04T00:00:03.000Z",
+        "applied": true,
+        "original_entry_consumption": "unverified",
+        "user_visibility": "unverified"
+      }
+    },
+    "delivery_report_duplicate_after_expiry": {
+      "request": {
+        "delivery_id": "out_evt_09f40be973e5592c08607cbfcfde84f9cf31a242a552306b51700486d7c97786",
+        "attempt_id": "4e71fdf6-108c-4e8e-bc3c-c84d724dc8a8",
+        "status": 202
+      },
+      "response": {
+        "contract_version": "1.1",
+        "delivery_id": "out_evt_09f40be973e5592c08607cbfcfde84f9cf31a242a552306b51700486d7c97786",
+        "attempt_id": "4e71fdf6-108c-4e8e-bc3c-c84d724dc8a8",
+        "report_receipt_id": "report_4e71fdf6-108c-4e8e-bc3c-c84d724dc8a8",
+        "duplicate": true,
+        "received": true,
+        "state": "webhook_received",
+        "receipt": "webhook_received",
+        "status": 202,
+        "error": null,
+        "reported_at": "2026-10-04T00:00:03.000Z",
+        "applied": true,
+        "original_entry_consumption": "unverified",
+        "user_visibility": "unverified"
+      }
+    },
+    "delivery_reconcile": {
+      "request": {
+        "delivery_id": "out_evt_09f40be973e5592c08607cbfcfde84f9cf31a242a552306b51700486d7c97786",
+        "attempt_id": "4e71fdf6-108c-4e8e-bc3c-c84d724dc8a8"
+      },
+      "response": {
+        "contract_version": "1.1",
+        "delivery_id": "out_evt_09f40be973e5592c08607cbfcfde84f9cf31a242a552306b51700486d7c97786",
+        "attempt_id": "4e71fdf6-108c-4e8e-bc3c-c84d724dc8a8",
+        "binding": {
+          "agent_id": "mac_a",
+          "event_id": "evt_09f40be973e5592c08607cbfcfde84f9cf31a242a552306b51700486d7c97786",
+          "event_name": "engineering.attention",
+          "job_id": "job_90c492c275cc1ad34b806366cdc5f0f50199c56775ebd1e5e73dda2256ade8d5",
+          "kind": "event",
+          "origin_binding_id": "sub_97071cb8d9703ce6632c4ed2a2d85096f69783c09817960ed58c89d313a91404",
+          "origin_verified": true,
+          "owner_binding": "alice",
+          "plan_id": "plan_ed056e79-27ac-46b0-890c-8244f119a2a5",
+          "subscription_id": "sub_97071cb8d9703ce6632c4ed2a2d85096f69783c09817960ed58c89d313a91404"
+        },
+        "expires_at": "2026-10-04T00:00:15.000Z",
+        "expired": true,
+        "is_current_attempt": true,
+        "current_delivery_state": "webhook_received",
+        "report": {
+          "contract_version": "1.1",
+          "delivery_id": "out_evt_09f40be973e5592c08607cbfcfde84f9cf31a242a552306b51700486d7c97786",
+          "attempt_id": "4e71fdf6-108c-4e8e-bc3c-c84d724dc8a8",
+          "report_receipt_id": "report_4e71fdf6-108c-4e8e-bc3c-c84d724dc8a8",
+          "duplicate": false,
+          "received": true,
+          "state": "webhook_received",
+          "receipt": "webhook_received",
+          "status": 202,
+          "error": null,
+          "reported_at": "2026-10-04T00:00:03.000Z",
+          "applied": true,
+          "original_entry_consumption": "unverified",
+          "user_visibility": "unverified"
+        },
+        "transport_outcome": "webhook_received",
+        "execution_authority": false
+      }
+    },
+    "event_reconcile_after_callback": {
+      "request": {
+        "job_id": "job_90c492c275cc1ad34b806366cdc5f0f50199c56775ebd1e5e73dda2256ade8d5",
+        "event_id": "event-1"
+      },
+      "response": {
+        "contract_version": "1.1",
+        "found": true,
+        "event": {
+          "event_receipt_id": "evt_09f40be973e5592c08607cbfcfde84f9cf31a242a552306b51700486d7c97786",
+          "event_id": "event-1",
+          "return_id": "return-1",
+          "sequence": 1,
+          "payload_sha256": "199e247ff18dd7556afd9998fc7f17cb5b6c0935f74b3534d995e1b0783ff46e",
+          "plan_id": "plan_ed056e79-27ac-46b0-890c-8244f119a2a5",
+          "revision": 1,
+          "origin_binding_id": "sub_97071cb8d9703ce6632c4ed2a2d85096f69783c09817960ed58c89d313a91404",
+          "local_submission_id": "fixture-submission",
+          "approved_material_sha256": "1dc6bbe053da5fe571505ef3b6167bf9cb41c70963e0dbdf97efb16e4832e3ce",
+          "core_state": "HUMAN_BLOCKER",
+          "ingested_at": "2026-10-04T00:00:00.000Z",
+          "notification": "queued",
+          "callback_state": "webhook_received",
+          "callback_receipt": "webhook_received",
+          "original_entry_consumption": "unverified",
+          "user_visibility": "unverified"
+        },
+        "execution_authority": false
+      }
+    },
+    "delivery_claim_empty": {
+      "request": {},
+      "response": {
+        "contract_version": "1.1",
+        "delivery": null
+      }
+    },
+    "heartbeat_after_cancel": {
+      "request": {
+        "job_id": "job_90c492c275cc1ad34b806366cdc5f0f50199c56775ebd1e5e73dda2256ade8d5",
+        "lease_token": "8fd6b16d-4705-415a-85fd-4eaadebe01e19c4217ec-fcf5-48f7-8e1c-4dc8d72e8647",
+        "lease_generation": 1,
+        "control_generation": 0
+      },
+      "response": {
+        "contract_version": "1.1",
+        "state": "blocked.user",
+        "cancel_requested": true,
+        "lease_expires_at": "2026-10-04T00:01:46.000Z",
+        "lease_generation": 1,
+        "control_generation": 1,
+        "core_state": "HUMAN_BLOCKER",
+        "execution_authority": false
+      }
+    },
+    "late_report": {
+      "request": {
+        "delivery_id": "verify_0958fba2-d569-43ed-8dd9-7c747e00db95",
+        "attempt_id": "ba0196c9-1b4e-41ae-b2fe-e961e2379a1d",
+        "status": 200,
+        "challenge": "46e8c9ad-77ba-40f7-900e-a62eecf4bd5dbfbf89a6-c88a-4c2e-8f0a-64418b12b67b"
+      },
+      "response": {
+        "contract_version": "1.1",
+        "delivery_id": "verify_0958fba2-d569-43ed-8dd9-7c747e00db95",
+        "attempt_id": "ba0196c9-1b4e-41ae-b2fe-e961e2379a1d",
+        "report_receipt_id": "report_ba0196c9-1b4e-41ae-b2fe-e961e2379a1d",
+        "duplicate": false,
+        "received": false,
+        "state": "late_report_unapplied",
+        "receipt": "unconfirmed",
+        "status": 200,
+        "error": null,
+        "reported_at": "2026-10-04T00:00:16.000Z",
+        "applied": false,
+        "original_entry_consumption": "unverified",
+        "user_visibility": "unverified"
+      }
+    },
+    "late_report_reconcile": {
+      "request": {
+        "delivery_id": "verify_0958fba2-d569-43ed-8dd9-7c747e00db95",
+        "attempt_id": "ba0196c9-1b4e-41ae-b2fe-e961e2379a1d"
+      },
+      "response": {
+        "contract_version": "1.1",
+        "delivery_id": "verify_0958fba2-d569-43ed-8dd9-7c747e00db95",
+        "attempt_id": "ba0196c9-1b4e-41ae-b2fe-e961e2379a1d",
+        "binding": {
+          "agent_id": "mac_a",
+          "event_id": "verify_0958fba2-d569-43ed-8dd9-7c747e00db95",
+          "event_name": "engineering.attention",
+          "job_id": null,
+          "kind": "verification",
+          "origin_binding_id": "sub_ac08697bb7578b9db24ae64d6e4a00c6332a3d58b6284b9f65318ae442d78930",
+          "origin_verified": false,
+          "owner_binding": "alice",
+          "plan_id": "plan_a1ce593d-91d3-4c30-ae0b-d61e9ea48500",
+          "subscription_id": "sub_ac08697bb7578b9db24ae64d6e4a00c6332a3d58b6284b9f65318ae442d78930"
+        },
+        "expires_at": "2026-10-04T00:00:12.000Z",
+        "expired": true,
+        "is_current_attempt": true,
+        "current_delivery_state": "inflight",
+        "report": {
+          "contract_version": "1.1",
+          "delivery_id": "verify_0958fba2-d569-43ed-8dd9-7c747e00db95",
+          "attempt_id": "ba0196c9-1b4e-41ae-b2fe-e961e2379a1d",
+          "report_receipt_id": "report_ba0196c9-1b4e-41ae-b2fe-e961e2379a1d",
+          "duplicate": false,
+          "received": false,
+          "state": "late_report_unapplied",
+          "receipt": "unconfirmed",
+          "status": 200,
+          "error": null,
+          "reported_at": "2026-10-04T00:00:16.000Z",
+          "applied": false,
+          "original_entry_consumption": "unverified",
+          "user_visibility": "unverified"
+        },
+        "transport_outcome": "unconfirmed",
+        "execution_authority": false
+      }
+    },
+    "error_missing_assigned_job": {
+      "request": {
+        "job_id": "synthetic_missing"
+      },
+      "http_status": 404,
+      "response": {
+        "error": "not_found",
+        "message": "Assigned job not found"
+      }
+    },
+    "error_conflicting_delivery_report": {
+      "request": {
+        "delivery_id": "out_evt_09f40be973e5592c08607cbfcfde84f9cf31a242a552306b51700486d7c97786",
+        "attempt_id": "4e71fdf6-108c-4e8e-bc3c-c84d724dc8a8",
+        "status": 200
+      },
+      "http_status": 409,
+      "response": {
+        "error": "report_conflict",
+        "message": "Different outcome reused this attempt ID"
+      }
+    },
+    "error_invalid_request": {
+      "request": {
+        "unexpected": true
+      },
+      "http_status": 400,
+      "response": {
+        "error": "invalid_request",
+        "message": "Unexpected field"
+      }
+    },
+    "error_missing_agent_auth": {
+      "http_status": 401,
+      "response": {
+        "error": "agent_auth_required",
+        "message": "Agent authentication required"
+      }
+    },
+    "delivery_report_unknown": {
+      "request": {
+        "delivery_id": "out_evt_cb943f0a53cf3fb31a0fb06c5985dc92da437bfe6c039d5ad2a7a188ab21da22",
+        "attempt_id": "08127452-d254-47d5-9ee2-5ce246660a3a",
+        "error": "outcome_unknown"
+      },
+      "response": {
+        "contract_version": "1.1",
+        "delivery_id": "out_evt_cb943f0a53cf3fb31a0fb06c5985dc92da437bfe6c039d5ad2a7a188ab21da22",
+        "attempt_id": "08127452-d254-47d5-9ee2-5ce246660a3a",
+        "report_receipt_id": "report_08127452-d254-47d5-9ee2-5ce246660a3a",
+        "duplicate": false,
+        "received": false,
+        "state": "retry",
+        "receipt": "unconfirmed",
+        "status": null,
+        "error": "outcome_unknown",
+        "reported_at": "2026-10-04T00:00:00.000Z",
+        "applied": true,
+        "original_entry_consumption": "unverified",
+        "user_visibility": "unverified"
+      }
+    },
+    "delivery_report_terminal_transport_error": {
+      "request": {
+        "delivery_id": "out_evt_cb943f0a53cf3fb31a0fb06c5985dc92da437bfe6c039d5ad2a7a188ab21da22",
+        "attempt_id": "59734fd3-b8c2-498b-8e40-4b9aef78c057",
+        "error": "dns_denied"
+      },
+      "response": {
+        "contract_version": "1.1",
+        "delivery_id": "out_evt_cb943f0a53cf3fb31a0fb06c5985dc92da437bfe6c039d5ad2a7a188ab21da22",
+        "attempt_id": "59734fd3-b8c2-498b-8e40-4b9aef78c057",
+        "report_receipt_id": "report_59734fd3-b8c2-498b-8e40-4b9aef78c057",
+        "duplicate": false,
+        "received": false,
+        "state": "dead",
+        "receipt": "unconfirmed",
+        "status": null,
+        "error": "dns_denied",
+        "reported_at": "2026-10-04T00:00:03.000Z",
+        "applied": true,
+        "original_entry_consumption": "unverified",
+        "user_visibility": "unverified"
+      }
+    }
+  }
+}

@@ -1,0 +1,356 @@
+{
+  "contract_version": "1.1",
+  "material": {
+    "type": "object",
+    "properties": {
+      "schema": {
+        "const": 1
+      },
+      "renderer": {
+        "const": 1
+      },
+      "target": {
+        "type": "object",
+        "properties": {
+          "project_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240,
+            "pattern": "^(?=[\\s\\S]*\\S)[^\\r\\u0000]*$"
+          },
+          "mode": {
+            "enum": [
+              "registered",
+              "existing_project",
+              "new_idea"
+            ]
+          },
+          "folder": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120,
+                "pattern": "^(?=[\\s\\S]*\\S)[^\\r\\u0000]*$"
+              }
+            ]
+          }
+        },
+        "required": [
+          "project_ref",
+          "mode",
+          "folder"
+        ],
+        "additionalProperties": false
+      },
+      "discussion": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^(?=[\\s\\S]*\\S)[^\\r\\u0000]*$"
+          },
+          "goal": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8000,
+            "pattern": "^(?=[\\s\\S]*\\S)[^\\r\\u0000]*$"
+          },
+          "constraints": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000,
+              "pattern": "^(?=[\\s\\S]*\\S)[^\\r\\u0000]*$"
+            },
+            "minItems": 0,
+            "maxItems": 40
+          },
+          "acceptance_criteria": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000,
+              "pattern": "^(?=[\\s\\S]*\\S)[^\\r\\u0000]*$"
+            },
+            "minItems": 1,
+            "maxItems": 40
+          },
+          "non_goals": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000,
+              "pattern": "^(?=[\\s\\S]*\\S)[^\\r\\u0000]*$"
+            },
+            "minItems": 0,
+            "maxItems": 40
+          },
+          "decisions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000,
+              "pattern": "^(?=[\\s\\S]*\\S)[^\\r\\u0000]*$"
+            },
+            "minItems": 0,
+            "maxItems": 40
+          },
+          "open_questions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000,
+              "pattern": "^(?=[\\s\\S]*\\S)[^\\r\\u0000]*$"
+            },
+            "minItems": 0,
+            "maxItems": 40
+          }
+        },
+        "required": [
+          "title",
+          "goal",
+          "constraints",
+          "acceptance_criteria",
+          "non_goals",
+          "decisions",
+          "open_questions"
+        ],
+        "additionalProperties": false
+      },
+      "outline": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10000,
+          "pattern": "^(?=[\\s\\S]*\\S)[^\\r\\u0000]*$"
+        },
+        "minItems": 1,
+        "maxItems": 100
+      },
+      "actions": {
+        "oneOf": [
+          {
+            "const": [
+              "publish"
+            ]
+          },
+          {
+            "const": [
+              "publish",
+              "execute"
+            ]
+          },
+          {
+            "const": [
+              "register",
+              "publish"
+            ]
+          },
+          {
+            "const": [
+              "register",
+              "publish",
+              "execute"
+            ]
+          },
+          {
+            "const": [
+              "promote",
+              "publish"
+            ]
+          },
+          {
+            "const": [
+              "promote",
+              "publish",
+              "execute"
+            ]
+          }
+        ]
+      },
+      "limits": {
+        "type": "object",
+        "properties": {
+          "objects": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              }
+            ]
+          },
+          "runs": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              }
+            ]
+          }
+        },
+        "required": [
+          "objects",
+          "runs"
+        ],
+        "additionalProperties": false
+      },
+      "cancel_policy": {
+        "const": "WITHDRAW_UNSTARTED_RECONCILE_STARTED"
+      },
+      "final_boundary": {
+        "const": "READY_FOR_HUMAN_REVIEW"
+      }
+    },
+    "required": [
+      "schema",
+      "renderer",
+      "target",
+      "discussion",
+      "outline",
+      "actions",
+      "limits",
+      "cancel_policy",
+      "final_boundary"
+    ],
+    "additionalProperties": false,
+    "description": "Schema 1 / renderer 1. Additional semantic checks enforce target/action compatibility, local-mapping-only targets, scalar Unicode, UTF-8 256 KiB ceiling, and reject numeric runs with execute."
+  },
+  "approval_tuple": [
+    "plan_id",
+    "revision",
+    "scope_sha256",
+    "approved_material_sha256",
+    "spec_sha256",
+    "plan_sha256",
+    "origin_binding_id"
+  ],
+  "core_states": [
+    "PUBLISHED_BACKLOG",
+    "RUNNING",
+    "HUMAN_BLOCKER",
+    "READY_FOR_HUMAN_REVIEW",
+    "CANCELLED",
+    "LATE_AFTER_CANCEL",
+    "OUTCOME_UNKNOWN",
+    "RETRYABLE_ERROR",
+    "RECONCILIATION_REQUIRED",
+    "REPAIR_REQUIRED",
+    "HELD"
+  ],
+  "agent_requests": {
+    "claim": {
+      "required": [],
+      "optional": [
+        "resume_job_id"
+      ]
+    },
+    "ack": {
+      "required": [
+        "job_id",
+        "import_key",
+        "lease_token",
+        "lease_generation",
+        "control_generation",
+        "local_run_id",
+        "local_document_revision",
+        "target_mapping_version",
+        "approved_material_sha256",
+        "import_sha256"
+      ],
+      "optional": []
+    },
+    "reconcile": {
+      "required": [
+        "job_id"
+      ],
+      "optional": []
+    },
+    "heartbeat": {
+      "required": [
+        "job_id",
+        "lease_token",
+        "lease_generation",
+        "control_generation"
+      ],
+      "optional": []
+    },
+    "events": {
+      "required": [
+        "job_id",
+        "plan_id",
+        "lease_token",
+        "lease_generation",
+        "control_generation",
+        "event_id",
+        "return_id",
+        "sequence",
+        "type",
+        "summary",
+        "core_state",
+        "local_submission_id",
+        "approved_material_sha256",
+        "revision",
+        "origin_binding_id",
+        "evidence_only",
+        "payload_sha256"
+      ],
+      "optional": [
+        "blocker_kind"
+      ]
+    },
+    "deliveries_claim": {
+      "required": [],
+      "optional": []
+    },
+    "deliveries_report": {
+      "required": [
+        "delivery_id",
+        "attempt_id"
+      ],
+      "optional": [
+        "status",
+        "challenge",
+        "error"
+      ]
+    }
+  },
+  "bounds": {
+    "mcp_request_bytes": 262144,
+    "agent_request_bytes": 16000,
+    "job_envelope_bytes": 1048576,
+    "callback_body_bytes": 262144,
+    "callback_response_bytes": 16384,
+    "lease_seconds": 90,
+    "callback_attempt_seconds": 12,
+    "callback_timeout_seconds": 10,
+    "callback_max_attempts": 8,
+    "callback_max_age_seconds": 86400
+  },
+  "canonicalization": {
+    "unicode": "scalar, not normalized",
+    "keys": "fixed ASCII sorted",
+    "compact": true,
+    "wire_final_lf": false,
+    "renderer_final_lf": true
+  }
+}

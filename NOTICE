@@ -1,0 +1,17 @@
+This local release contains original AI Engineering OS implementation and
+standard-library integrations. The earlier unlicensed vendor snapshot is not
+included or imported. The consumed version-1 protocol field names, immutable
+wire envelope text and state transitions remain interoperable; new protocol
+helpers implement that bounded contract. Historical vendor provenance and
+old bytes remain in the private project, outside these artifacts.
+
+MIT applies only to the original work distributed here. Python and build tools
+retain their own licenses and are not bundled in the source archive. Multica
+is an external service/CLI, not redistributed or relicensed by this package.
+No external reference framework implementation is incorporated.
+
+The optional Work relay uses separately installed cryptography, cffi and
+pycparser. Upstream notices, including notices for components of those
+optional distributions, are in bridge/mac_local/data/licenses. The base
+wheel contains the client source and public protocol fixtures. The Apple
+CommonCrypto interfaces are provided by the operating system.

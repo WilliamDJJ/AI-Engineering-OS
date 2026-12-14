@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Explicit deployment inputs (configuration does not confer authority)",
+  "type": "object",
+  "required": [
+    "system",
+    "scratch",
+    "state",
+    "evidence_root",
+    "operation_root",
+    "config_root",
+    "legacy_config_root",
+    "native_evidence_root",
+    "desktop",
+    "incubator",
+    "schema",
+    "mode",
+    "endpoint",
+    "profile",
+    "bindings",
+    "authorities",
+    "fixture_policy",
+    "service_paths"
+  ],
+  "properties": {
+    "system": {
+      "type": "string",
+      "pattern": "^/"
+    },
+    "scratch": {
+      "type": "string",
+      "pattern": "^/"
+    },
+    "state": {
+      "type": "string",
+      "pattern": "^/"
+    },
+    "evidence_root": {
+      "type": "string",
+      "pattern": "^/"
+    },
+    "operation_root": {
+      "type": "string",
+      "pattern": "^/"
+    },
+    "config_root": {
+      "type": "string",
+      "pattern": "^/"
+    },
+    "legacy_config_root": {
+      "type": "string",
+      "pattern": "^/"
+    },
+    "native_evidence_root": {
+      "type": "string",
+      "pattern": "^/"
+    },
+    "desktop": {
+      "type": "string",
+      "pattern": "^/"
+    },
+    "incubator": {
+      "type": "string",
+      "pattern": "^/"
+    },
+    "schema": {
+      "const": 1
+    },
+    "mode": {
+      "enum": [
+        "TEST_ONLY",
+        "NATIVE_MAC", "NATIVE_LINUX"
+      ]
+    },
+    "endpoint": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "profile": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "bindings": {
+      "type": "object",
+      "required": [
+        "workspace",
+        "squad",
+        "lead",
+        "architect",
+        "builder",
+        "reviewer",
+        "runtime",
+        "daemon",
+        "human",
+        "coordination_project",
+        "coordination_issue",
+        "coordination_resource"
+      ],
+      "properties": {
+        "workspace": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "squad": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "lead": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "architect": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "builder": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "reviewer": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "runtime": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "daemon": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "human": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "coordination_project": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "coordination_issue": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "coordination_resource": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "additionalProperties": false
+    },
+    "authorities": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^/"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "phase": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "fixture_policy": {
+      "type": "object"
+    },
+    "service_paths": {
+      "type": "object",
+      "required": [
+        "cwd",
+        "logs",
+        "launchagents"
+      ],
+      "properties": {
+        "cwd": {
+          "type": "string",
+          "pattern": "^/"
+        },
+        "logs": {
+          "type": "string",
+          "pattern": "^/"
+        },
+        "launchagents": {
+          "type": "string",
+          "pattern": "^/"
+        }
+      },
+      "additionalProperties": false
+    },
+    "legacy_config_relative": {
+      "type": "string"
+    },
+    "legacy_native_relative": {
+      "type": "string"
+    },
+    "operations_relative": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

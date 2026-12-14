@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "pairing_version": "1",
+  "source_sha256": "d3333175b958b853f50aae1e4b560ebe3e21686427640961802498c5c03969ad",
+  "tools": {
+    "challenge": {
+      "qualified_name": "mcp__codex_apps__ai_engineering_os___work_relay__ai_engineering_os_work_relay_pairing_challenge",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string"
+          },
+          "device_label": {
+            "type": "string"
+          },
+          "public_key": {
+            "type": "string"
+          },
+          "scope": {
+            "const": "executor_transport_v1",
+            "type": "string"
+          },
+          "site_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "agent_id",
+          "device_label",
+          "public_key",
+          "scope",
+          "site_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "execution_constraint": "Only after explicit exact Mac/Site/scope pairing authorization. Five-minute challenge; public key only. Each success allocates fresh challenge, so never blindly retry uncertain outcome."
+    },
+    "enroll": {
+      "qualified_name": "mcp__codex_apps__ai_engineering_os___work_relay__ai_engineering_os_work_relay_pairing_enroll",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "challenge_id": {
+            "type": "string"
+          },
+          "confirmation": {
+            "type": "string"
+          },
+          "proof": {
+            "type": "string"
+          },
+          "site_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "challenge_id",
+          "confirmation",
+          "proof",
+          "site_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution_constraint": "Only after explicit pairing consent and fingerprint review. Pinned owner/gate/Mac possession proof required. Exact confirmation enroll <agent_id> key <public_key_fingerprint>. Grants bounded persistent device access, no engineering authority. Identical replay reconciles."
+    },
+    "revoke": {
+      "qualified_name": "mcp__codex_apps__ai_engineering_os___work_relay__ai_engineering_os_work_relay_pairing_revoke",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string"
+          },
+          "confirmation": {
+            "type": "string"
+          },
+          "public_key_fingerprint": {
+            "type": "string"
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "site_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "agent_id",
+          "confirmation",
+          "public_key_fingerprint",
+          "request_id",
+          "site_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution_constraint": "Only when user requests exact device revocation. Exact confirmation revoke <agent_id> key <public_key_fingerprint>. Preserve request_id/content on unknown outcome. No effect undo or issued callback recall."
+    },
+    "status": {
+      "qualified_name": "mcp__codex_apps__ai_engineering_os___work_relay__ai_engineering_os_work_relay_pairing_status",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution_constraint": "Current managed-session configured owner only. No pin means deny. It does not configure owner/enroll. No actual status call authorized by this implementation supplement."
+    }
+  }
+}

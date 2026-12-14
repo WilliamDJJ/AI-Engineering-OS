@@ -1,0 +1,9 @@
+# Architecture
+
+One implementation composes Domain, Store, ScopedProvider, Workflow, ExecutionRelease, Runner and the control journal. The mock transport substitutes external services only. Deployment is an immutable explicit value passed through consumers, not global workspace state or environment-selected personality. Code identity is a sorted package-relative hash map; deployment and project state have separate bindings.
+
+SQLite records intent, saved response, disposition and immutable artifacts. Publication verifies Backlog/no-start/zero runs. Response loss never authorizes blind retry. Existing state is opened only with its original domain/lock/identity, and effects obey both workflow and provider gates. One held writer descriptor protects business state; controller operations use the separate existing control lock.
+
+Native persistent identity uses APFS volume UUID plus volume-local file ID, birth time, canonical path, type and owner from the same opened object. Runtime device/inode, namespace edges and held lock checks are separate: cross-boot device renumbering does not permit replacement or a mid-instance remount. Symlinks, hard links, foreign ownership and unsupported filesystems reject. This is cooperative current-user safety, not a sandbox against malicious administrators or privileged clones. Portable TEST_ONLY identity never substitutes for native APFS identity.
+
+The control request's signal authority and committed interrupted-work hold have separate lifetimes. Cancellation/expiry removes signal authority, not the hold. The held instance stays alive and business-unready until reviewed normal containment/new-instance recovery. No automatic business resume, late ACK, false-health ticker or uncontrolled second writer is provided. Limits remain 20 seconds heartbeat, 45 seconds complete dependency success and 15 seconds control handshake; local progress is not remote dependency success.

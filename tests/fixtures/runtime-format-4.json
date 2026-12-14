@@ -1,0 +1,69 @@
+{
+  "roots": {
+    "runtime": "/synthetic/owned/fixture/runtime",
+    "install": "/synthetic/owned/fixture/install"
+  },
+  "anchors": {
+    "runtime_manifest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "wheel": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "recipe": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "records": [
+    {
+      "root": "runtime",
+      "relative": "",
+      "path": "/synthetic/owned/fixture/runtime",
+      "kind": "d",
+      "expected": "",
+      "mode": 448,
+      "identity": "11111111111111111111111111111111:10:123:456"
+    },
+    {
+      "root": "runtime",
+      "relative": "bin",
+      "path": "/synthetic/owned/fixture/runtime/bin",
+      "kind": "d",
+      "expected": "",
+      "mode": 448,
+      "identity": "11111111111111111111111111111111:11:123:456"
+    },
+    {
+      "root": "runtime",
+      "relative": "bin/file",
+      "path": "/synthetic/owned/fixture/runtime/bin/file",
+      "kind": "f",
+      "expected": "6ffbbe12c3d609cbd5297aa4418f8371ce1ee554ce8b6919fee54d90398d44db",
+      "mode": 493,
+      "identity": "11111111111111111111111111111111:12:123:456"
+    },
+    {
+      "root": "install",
+      "relative": "",
+      "path": "/synthetic/owned/fixture/install",
+      "kind": "d",
+      "expected": "",
+      "mode": 448,
+      "identity": "11111111111111111111111111111111:13:123:456"
+    },
+    {
+      "root": "install",
+      "relative": "bin",
+      "path": "/synthetic/owned/fixture/install/bin",
+      "kind": "d",
+      "expected": "",
+      "mode": 448,
+      "identity": "11111111111111111111111111111111:14:123:456"
+    },
+    {
+      "root": "install",
+      "relative": "bin/file",
+      "path": "/synthetic/owned/fixture/install/bin/file",
+      "kind": "f",
+      "expected": "6ffbbe12c3d609cbd5297aa4418f8371ce1ee554ce8b6919fee54d90398d44db",
+      "mode": 493,
+      "identity": "11111111111111111111111111111111:15:123:456"
+    }
+  ],
+  "descriptor": "AIEB-NATIVE-PRESTART-4\nanchor\truntime_manifest\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nanchor\twheel\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nanchor\trecipe\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nroot\truntime\tL3N5bnRoZXRpYy9vd25lZC9maXh0dXJlL3J1bnRpbWU=\nroot\tinstall\tL3N5bnRoZXRpYy9vd25lZC9maXh0dXJlL2luc3RhbGw=\nvolume\t0\t11111111111111111111111111111111\nnode\t0\truntime\td\t-\t\t700\t0:10:123:456\nnode\t1\truntime\td\t0:Ymlu\t\t700\t0:11:123:456\nnode\t2\truntime\tf\t1:ZmlsZQ==\tb/u+EsPWCcvVKXqkQY+Dcc4e5VTOi2kZ/uVNkDmNRNs=\t755\t0:12:123:456\nnode\t3\tinstall\td\t-\t\t700\t0:13:123:456\nnode\t4\tinstall\td\t3:Ymlu\t\t700\t0:14:123:456\nnode\t5\tinstall\tf\t4:ZmlsZQ==\tb/u+EsPWCcvVKXqkQY+Dcc4e5VTOi2kZ/uVNkDmNRNs=\t755\t0:15:123:456\n",
+  "execution": "SWIFT_NOT_RUN_SOURCE_CONTRACT_ONLY"
+}

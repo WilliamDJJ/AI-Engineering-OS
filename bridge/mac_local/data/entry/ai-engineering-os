@@ -1,0 +1,12 @@
+#!/bin/sh
+# Reviewed native staging is required; no candidate Python fallback.
+case "$0" in
+    */*) entry_directory=${0%/*} ;;
+    *) entry_directory=. ;;
+esac
+guard="$entry_directory/../../entry/ai-engineering-os"
+if [ ! -x "$guard" ]; then
+    printf '%s\n' '{"result":"REJECTED","reason":"REVIEWED_INSTALLATION_REQUIRED","effects":"NONE"}' >&2
+    exit 2
+fi
+exec "$guard" "$@"

@@ -1,0 +1,63 @@
+{
+  "schema": "RECEIPT_LAYER_CONTRACT/1",
+  "assessment_schema": "MATRIX_ASSESSMENT/2",
+  "assessment_keys": [
+    "schema",
+    "mode",
+    "binding",
+    "checks",
+    "PASS"
+  ],
+  "binding_keys": [
+    "invocation",
+    "registration",
+    "assessor",
+    "protected_argv_sha256",
+    "raw_sha256"
+  ],
+  "pin_keys": [
+    "path",
+    "size",
+    "sha256"
+  ],
+  "owner_schema": "FIXED_SUPERVISION_RETURN/2",
+  "owner_argv_keys": [
+    "size",
+    "sha256",
+    "protected_size",
+    "protected_sha256"
+  ],
+  "owner_assessment_schema": "SUPERVISION_ASSESSMENT/1",
+  "owner_checks": [
+    "terminal_readback",
+    "current_invocation",
+    "current_input",
+    "resource_attempts",
+    "command_physical"
+  ],
+  "expected_owner_keys": [
+    "input_sha256",
+    "protected_argv_size",
+    "handoff_prefix",
+    "handoff_sha256",
+    "handoff_size",
+    "checks",
+    "mode",
+    "protected_pid"
+  ],
+  "binding_order": "Retain current JS JSON.stringify equality and both producers ordered five-field serialization, including assessor pin order. Python validates the same ordered profile. Top-level assessment/check object order remains semantically immaterial; exact nonempty key sets and Boolean true remain required.",
+  "raw_digest": "SHA256 of exact original UTF8 argv packet bytes, never parse/reserialize numeric data to reconstruct it.",
+  "separation": "Owner fields are mandatory at owner layer and forbidden as extra assessment binding fields.",
+  "owner_release_names": [
+    "child_socket_parent_copy",
+    "gate_read_parent",
+    "gate_write_parent",
+    "operation:stdout",
+    "operation:stderr",
+    "command:stdout",
+    "command:stderr",
+    "parent_socket",
+    "selector",
+    "kqueue"
+  ]
+}

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools==84.0.0", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-engineering-os"
+version = "1.1.61"
+description = "Explicitly approved engineering workflows with durable local effect records"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+dependencies = []
+
+[project.optional-dependencies]
+relay = ["cryptography==50.0.2; sys_platform == 'darwin' and platform_machine == 'arm64'", "cffi==2.1.1; sys_platform == 'darwin' and platform_machine == 'arm64'", "pycparser==3.0; sys_platform == 'darwin' and platform_machine == 'arm64'"]
+
+[project.scripts]
+ai-engineering-os-work = "bridge.mac_local.work_client:main"
+ai-engineering-os-mock = "bridge.mac_local.offline:main"
+
+[tool.setuptools]
+packages = ["bridge", "bridge.mac_local", "bridge.mac_local.protocol"]
+include-package-data = false
+script-files = ["bridge/mac_local/data/entry/ai-engineering-os", "bridge/mac_local/data/entry/aios"]
+
+[tool.setuptools.cmdclass]
+sdist = "tools.release_sdist.ReleaseSdist"
+
+[tool.setuptools.package-data]
+"bridge.mac_local" = ["package-files.json", "data/schemas/*.json", "data/contracts/*.md", "data/templates/*.md", "data/roles/*.md", "data/examples/*.json", "data/entry/*", "data/native/*", "data/relay/*.json", "data/licenses/*/*", "data/skills/*/*.md", "data/skills/*/agents/*.yaml"]

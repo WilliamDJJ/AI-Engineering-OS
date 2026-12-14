@@ -1,0 +1,195 @@
+{
+  "contract_version": "1.1",
+  "qualification": "Synthetic only. No actual permission, identity or credential.",
+  "approved_material": {
+    "schema": 1,
+    "renderer": 1,
+    "target": {
+      "project_ref": "synthetic/demo",
+      "mode": "registered",
+      "folder": null
+    },
+    "discussion": {
+      "title": "Synthetic fixture check",
+      "goal": "Add a bounded fixture check / 添加测试",
+      "constraints": [
+        "Use synthetic data only."
+      ],
+      "acceptance_criteria": [
+        "Synthetic test passes ✅"
+      ],
+      "non_goals": [
+        "No real provider calls."
+      ],
+      "decisions": [],
+      "open_questions": []
+    },
+    "outline": [
+      "Implement the approved fixture check.",
+      "Run the isolated acceptance test."
+    ],
+    "actions": [
+      "publish",
+      "execute"
+    ],
+    "limits": {
+      "objects": 1,
+      "runs": null
+    },
+    "cancel_policy": "WITHDRAW_UNSTARTED_RECONCILE_STARTED",
+    "final_boundary": "READY_FOR_HUMAN_REVIEW"
+  },
+  "approval_tuple": {
+    "plan_id": "plan_synthetic_v11",
+    "revision": 1,
+    "scope_sha256": "9600438d3e8e5dc86c3449f292e8c5159634cfc2e2f0522eda83c00a1ff810fd",
+    "approved_material_sha256": "1dc6bbe053da5fe571505ef3b6167bf9cb41c70963e0dbdf97efb16e4832e3ce",
+    "spec_sha256": "53271ce19dfccdc4bd163239c4b3598815d218cda4787b5c83808c14cb54d476",
+    "plan_sha256": "ea701cb7721968418d23ec8b5a22aa2e1fa447aad256766e1f4e538e66c4353c",
+    "origin_binding_id": "sub_synthetic_v11"
+  },
+  "approve_request": {
+    "plan_id": "plan_synthetic_v11",
+    "revision": 1,
+    "scope_sha256": "9600438d3e8e5dc86c3449f292e8c5159634cfc2e2f0522eda83c00a1ff810fd",
+    "approved_material_sha256": "1dc6bbe053da5fe571505ef3b6167bf9cb41c70963e0dbdf97efb16e4832e3ce",
+    "spec_sha256": "53271ce19dfccdc4bd163239c4b3598815d218cda4787b5c83808c14cb54d476",
+    "plan_sha256": "ea701cb7721968418d23ec8b5a22aa2e1fa447aad256766e1f4e538e66c4353c",
+    "origin_binding_id": "sub_synthetic_v11",
+    "confirmation": "approve plan_synthetic_v11 revision 1 material 1dc6bbe053da5fe571505ef3b6167bf9cb41c70963e0dbdf97efb16e4832e3ce",
+    "approval_source": "CLOUD_CLIENT_ATTESTATION"
+  },
+  "submit_request": {
+    "plan_id": "plan_synthetic_v11",
+    "revision": 1,
+    "scope_sha256": "9600438d3e8e5dc86c3449f292e8c5159634cfc2e2f0522eda83c00a1ff810fd",
+    "approved_material_sha256": "1dc6bbe053da5fe571505ef3b6167bf9cb41c70963e0dbdf97efb16e4832e3ce",
+    "spec_sha256": "53271ce19dfccdc4bd163239c4b3598815d218cda4787b5c83808c14cb54d476",
+    "plan_sha256": "ea701cb7721968418d23ec8b5a22aa2e1fa447aad256766e1f4e538e66c4353c",
+    "origin_binding_id": "sub_synthetic_v11",
+    "approval_id": "approval_synthetic_v11",
+    "idempotency_key": "synthetic-once"
+  },
+  "job": {
+    "contract_version": "1.1",
+    "job_id": "job_synthetic_v11",
+    "import_key": "job_synthetic_v11",
+    "plan_id": "plan_synthetic_v11",
+    "revision": 1,
+    "scope_sha256": "9600438d3e8e5dc86c3449f292e8c5159634cfc2e2f0522eda83c00a1ff810fd",
+    "approved_material_sha256": "1dc6bbe053da5fe571505ef3b6167bf9cb41c70963e0dbdf97efb16e4832e3ce",
+    "spec_sha256": "53271ce19dfccdc4bd163239c4b3598815d218cda4787b5c83808c14cb54d476",
+    "plan_sha256": "ea701cb7721968418d23ec8b5a22aa2e1fa447aad256766e1f4e538e66c4353c",
+    "origin_binding_id": "sub_synthetic_v11",
+    "project_ref": "synthetic/demo",
+    "scope": "Add a bounded fixture check / 添加测试",
+    "acceptance_criteria": [
+      "Synthetic test passes ✅"
+    ],
+    "approved_material": {
+      "schema": 1,
+      "renderer": 1,
+      "target": {
+        "project_ref": "synthetic/demo",
+        "mode": "registered",
+        "folder": null
+      },
+      "discussion": {
+        "title": "Synthetic fixture check",
+        "goal": "Add a bounded fixture check / 添加测试",
+        "constraints": [
+          "Use synthetic data only."
+        ],
+        "acceptance_criteria": [
+          "Synthetic test passes ✅"
+        ],
+        "non_goals": [
+          "No real provider calls."
+        ],
+        "decisions": [],
+        "open_questions": []
+      },
+      "outline": [
+        "Implement the approved fixture check.",
+        "Run the isolated acceptance test."
+      ],
+      "actions": [
+        "publish",
+        "execute"
+      ],
+      "limits": {
+        "objects": 1,
+        "runs": null
+      },
+      "cancel_policy": "WITHDRAW_UNSTARTED_RECONCILE_STARTED",
+      "final_boundary": "READY_FOR_HUMAN_REVIEW"
+    },
+    "documents": {
+      "spec": "# Synthetic fixture check\n\n## Goal\n\nAdd a bounded fixture check / 添加测试\n\n## Constraints\n\n- Use synthetic data only.\n\n## Acceptance criteria\n\n- Synthetic test passes ✅\n\n## Non-goals\n\n- No real provider calls.\n\n## Decisions\n\nNone recorded.\n\n## Open questions\n\nNone recorded.\n",
+      "plan": "# Implementation plan: Synthetic fixture check\n\n## Agreed steps\n\n1. Implement the approved fixture check.\n2. Run the isolated acceptance test.\n\n## Acceptance checks\n\n- Synthetic test passes ✅\n\n## Non-goals\n\n- No real provider calls.\n\n## Unresolved questions\n\nNone recorded.\n"
+    },
+    "approval": {
+      "approval_id": "approval_synthetic_v11",
+      "owner_binding": "synthetic-owner",
+      "approved_at": "2026-10-04T00:00:00.000Z",
+      "source": "CLOUD_CLIENT_ATTESTATION",
+      "role": "user",
+      "explicit_command": "aios-submit",
+      "plan_id": "plan_synthetic_v11",
+      "revision": 1,
+      "scope_sha256": "9600438d3e8e5dc86c3449f292e8c5159634cfc2e2f0522eda83c00a1ff810fd",
+      "approved_material_sha256": "1dc6bbe053da5fe571505ef3b6167bf9cb41c70963e0dbdf97efb16e4832e3ce",
+      "spec_sha256": "53271ce19dfccdc4bd163239c4b3598815d218cda4787b5c83808c14cb54d476",
+      "plan_sha256": "ea701cb7721968418d23ec8b5a22aa2e1fa447aad256766e1f4e538e66c4353c",
+      "origin_binding_id": "sub_synthetic_v11"
+    }
+  },
+  "ack_request": {
+    "job_id": "job_synthetic_v11",
+    "import_key": "job_synthetic_v11",
+    "lease_token": "SYNTHETIC_LEASE_NOT_A_CREDENTIAL",
+    "lease_generation": 1,
+    "control_generation": 0,
+    "local_run_id": "fixture-submission",
+    "local_document_revision": 1,
+    "target_mapping_version": "fixture-map-v1",
+    "approved_material_sha256": "1dc6bbe053da5fe571505ef3b6167bf9cb41c70963e0dbdf97efb16e4832e3ce",
+    "import_sha256": "d60bcb6345aa19370d83e26aa0c736f9c5681500dd017a84cf9582c85a008957"
+  },
+  "reconcile_request": {
+    "job_id": "job_synthetic_v11"
+  },
+  "heartbeat_request": {
+    "job_id": "job_synthetic_v11",
+    "lease_token": "SYNTHETIC_LEASE_NOT_A_CREDENTIAL",
+    "lease_generation": 1,
+    "control_generation": 0
+  },
+  "event_request": {
+    "job_id": "job_synthetic_v11",
+    "plan_id": "plan_synthetic_v11",
+    "lease_token": "SYNTHETIC_LEASE_NOT_A_CREDENTIAL",
+    "lease_generation": 1,
+    "control_generation": 0,
+    "event_id": "synthetic-event-1",
+    "return_id": "synthetic-return-1",
+    "sequence": 1,
+    "type": "review.ready",
+    "summary": "Synthetic independent review is ready",
+    "core_state": "READY_FOR_HUMAN_REVIEW",
+    "local_submission_id": "fixture-submission",
+    "approved_material_sha256": "1dc6bbe053da5fe571505ef3b6167bf9cb41c70963e0dbdf97efb16e4832e3ce",
+    "revision": 1,
+    "origin_binding_id": "sub_synthetic_v11",
+    "evidence_only": false,
+    "payload_sha256": "fe9b2d0f7a611bb8dc4efd8ec82c9f4a41e5662c01a985a93c5df3120c8c907f"
+  },
+  "preimages": {
+    "import_material": "{\"job\":{\"acceptance_criteria\":[\"Synthetic test passes ✅\"],\"approval\":{\"approval_id\":\"approval_synthetic_v11\",\"approved_at\":\"2026-10-04T00:00:00.000Z\",\"approved_material_sha256\":\"1dc6bbe053da5fe571505ef3b6167bf9cb41c70963e0dbdf97efb16e4832e3ce\",\"explicit_command\":\"aios-submit\",\"origin_binding_id\":\"sub_synthetic_v11\",\"owner_binding\":\"synthetic-owner\",\"plan_id\":\"plan_synthetic_v11\",\"plan_sha256\":\"ea701cb7721968418d23ec8b5a22aa2e1fa447aad256766e1f4e538e66c4353c\",\"revision\":1,\"role\":\"user\",\"scope_sha256\":\"9600438d3e8e5dc86c3449f292e8c5159634cfc2e2f0522eda83c00a1ff810fd\",\"source\":\"CLOUD_CLIENT_ATTESTATION\",\"spec_sha256\":\"53271ce19dfccdc4bd163239c4b3598815d218cda4787b5c83808c14cb54d476\"},\"approved_material\":{\"actions\":[\"publish\",\"execute\"],\"cancel_policy\":\"WITHDRAW_UNSTARTED_RECONCILE_STARTED\",\"discussion\":{\"acceptance_criteria\":[\"Synthetic test passes ✅\"],\"constraints\":[\"Use synthetic data only.\"],\"decisions\":[],\"goal\":\"Add a bounded fixture check / 添加测试\",\"non_goals\":[\"No real provider calls.\"],\"open_questions\":[],\"title\":\"Synthetic fixture check\"},\"final_boundary\":\"READY_FOR_HUMAN_REVIEW\",\"limits\":{\"objects\":1,\"runs\":null},\"outline\":[\"Implement the approved fixture check.\",\"Run the isolated acceptance test.\"],\"renderer\":1,\"schema\":1,\"target\":{\"folder\":null,\"mode\":\"registered\",\"project_ref\":\"synthetic/demo\"}},\"approved_material_sha256\":\"1dc6bbe053da5fe571505ef3b6167bf9cb41c70963e0dbdf97efb16e4832e3ce\",\"contract_version\":\"1.1\",\"documents\":{\"plan\":\"# Implementation plan: Synthetic fixture check\\n\\n## Agreed steps\\n\\n1. Implement the approved fixture check.\\n2. Run the isolated acceptance test.\\n\\n## Acceptance checks\\n\\n- Synthetic test passes ✅\\n\\n## Non-goals\\n\\n- No real provider calls.\\n\\n## Unresolved questions\\n\\nNone recorded.\\n\",\"spec\":\"# Synthetic fixture check\\n\\n## Goal\\n\\nAdd a bounded fixture check / 添加测试\\n\\n## Constraints\\n\\n- Use synthetic data only.\\n\\n## Acceptance criteria\\n\\n- Synthetic test passes ✅\\n\\n## Non-goals\\n\\n- No real provider calls.\\n\\n## Decisions\\n\\nNone recorded.\\n\\n## Open questions\\n\\nNone recorded.\\n\"},\"import_key\":\"job_synthetic_v11\",\"job_id\":\"job_synthetic_v11\",\"origin_binding_id\":\"sub_synthetic_v11\",\"plan_id\":\"plan_synthetic_v11\",\"plan_sha256\":\"ea701cb7721968418d23ec8b5a22aa2e1fa447aad256766e1f4e538e66c4353c\",\"project_ref\":\"synthetic/demo\",\"revision\":1,\"scope\":\"Add a bounded fixture check / 添加测试\",\"scope_sha256\":\"9600438d3e8e5dc86c3449f292e8c5159634cfc2e2f0522eda83c00a1ff810fd\",\"spec_sha256\":\"53271ce19dfccdc4bd163239c4b3598815d218cda4787b5c83808c14cb54d476\"},\"local_document_revision\":1,\"local_submission_id\":\"fixture-submission\",\"schema\":1,\"target_mapping_version\":\"fixture-map-v1\"}",
+    "result_payload": "{\"approved_material_sha256\":\"1dc6bbe053da5fe571505ef3b6167bf9cb41c70963e0dbdf97efb16e4832e3ce\",\"core_state\":\"READY_FOR_HUMAN_REVIEW\",\"job_id\":\"job_synthetic_v11\",\"local_submission_id\":\"fixture-submission\",\"origin_binding_id\":\"sub_synthetic_v11\",\"plan_id\":\"plan_synthetic_v11\",\"return_id\":\"synthetic-return-1\",\"revision\":1,\"summary\":\"Synthetic independent review is ready\",\"type\":\"review.ready\"}"
+  },
+  "sha256": {
+    "import": "d60bcb6345aa19370d83e26aa0c736f9c5681500dd017a84cf9582c85a008957",
+    "result_payload": "fe9b2d0f7a611bb8dc4efd8ec82c9f4a41e5662c01a985a93c5df3120c8c907f"
+  }
+}

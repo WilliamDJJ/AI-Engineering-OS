@@ -1,0 +1,17 @@
+include README.md README.zh-CN.md LICENSE NOTICE pyproject.toml
+recursive-include docs *.md
+recursive-include tools *.py
+recursive-include tests *.py *.js *.json
+recursive-include desktop *.swift *.py *.md
+recursive-include bridge/mac_local/data *.json *.md
+include bridge/mac_local/package-files.json
+prune bridge/mac_local/tests
+prune bridge/mac_local/vendor
+global-exclude *.pyc
+recursive-include bridge/mac_local/data/entry *
+
+recursive-include .agents/skills *.md *.yaml
+recursive-include bridge/mac_local/data/skills *.md *.yaml
+
+recursive-include bridge/mac_local/data/licenses *
+recursive-include bridge/mac_local/data/native *.swift
