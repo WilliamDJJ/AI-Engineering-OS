@@ -1,18 +1,42 @@
-[English](README.md) | [简体中文](README.zh-CN.md)
-
 # AI Engineering OS
 
-A local engineering workflow for durable project drafts, separate publication and execution decisions, and independently reviewed handoffs. It is for people who need request history and explicit authority before external work.
+AI Engineering OS turns a request from an AI coding session into a reviewable task and records what was proposed, what was approved, and what actually ran.
 
-**Version:** 1.1.61 · **License:** MIT for original code · **Runtime:** Python 3.12
+> **1.0 Preview 1 · Offline mock only**
+>
+> Try the approval workflow on Linux with Python 3.12. All tasks, runs, and review comments are simulated. You need no account, model key, or live service.
 
-The standalone mock console works with owned synthetic workspaces and no real provider, account lookup or native operation. Native installation, App/GUI, service recovery and login/reboot are separate reviewed gates. Changed releases require their own Linux installed-entry validation; source portability is not Linux native acceptance.
+[Quick start](#offline-mock-quick-start) · [Commands](#commands-and-examples) · [Verification](#verification-and-limits) · [Docs](#documentation) · [简体中文](README.zh-CN.md)
 
-[Desktop wheel selection and App inputs](desktop/README.md#desktop-install)
+**What happens if you approve a task but never approve a run?** In the included [reading list example](bridge/mac_local/data/examples/discussion.json), the task enters the backlog with an assignee and **zero runs**. You can close the console, reopen the workspace, and check that record before deciding what happens next.
+
+<details>
+<summary>Why do the downloads have a different version number?</summary>
+
+**Version:** 1.1.61 is the frozen Python package for [1.0 Preview 1](https://github.com/WilliamDJJ/AI-Engineering-OS/releases/tag/v1.0-preview.1). The filenames and package metadata retain the original build number so you can verify the exact files.
+
+</details>
+
+## Prerequisites
+
+Use a Linux shell, Python 3.12 with `venv` and `pip`, and a new working directory you own on a local Linux filesystem. Download the [wheel](https://github.com/WilliamDJJ/AI-Engineering-OS/releases/download/v1.0-preview.1/ai_engineering_os-1.1.61-py3-none-any.whl) into that directory. Everything below runs offline.
 
 ## Offline mock quick start
 
-For the wheel, start in a **new, clean Python 3.12 virtual environment with pip already available**. Verify the local wheel's SHA-256 against its trusted release manifest and use that environment's `python`.
+From the wheel directory, check the download first. Continue only if you see `OK`.
+
+```bash
+echo 'efbfde26fc3645d94b6ff453f557f5328ec5c1cc3b047b1119fd3f39f79aba5b  ai_engineering_os-1.1.61-py3-none-any.whl' | sha256sum -c -
+```
+
+Create a fresh virtual environment and keep it active in the same shell.
+
+```bash
+python3.12 -m venv .venv
+. .venv/bin/activate
+```
+
+Install the wheel, check the console, and run one simulated request from draft to handoff.
 
 ```sh
 python -I -m pip --isolated --require-virtualenv install --no-index --no-deps --no-build-isolation --no-compile --disable-pip-version-check --no-cache-dir ./ai_engineering_os-1.1.61-py3-none-any.whl
@@ -23,60 +47,76 @@ ai-engineering-os-mock demo --workspace "$PWD/mock-workspace"
 ai-engineering-os-mock readback --workspace "$PWD/mock-workspace"
 ```
 
-The console must come from that same environment. `init` requires an absent target and never resets an existing workspace. `demo` records exactly one synthetic create, assign and execute effect, followed by a validated handoff; it is not human acceptance. `readback` reports the saved request and mock effect counts. Mock doctor checks the portable installed package, not a native installation or desktop App.
+Look for `"human_done":false` in the demo result. In the final JSON, `result.mock_effects` should show **one create, one assign, and one execute**. The top-level `production_effects` stays at zero. The demo supplies both mock decisions and a synthetic review. A human still decides whether to accept the work.
 
-For 1.1.61, verify the local build with the commands under [Source tests and packaging](#source-tests-and-packaging). To check the sdist, verify its digest, prepare a second clean environment with the local build tools pinned in `pyproject.toml`, and use `./ai_engineering_os-1.1.61.tar.gz` in the same install command. With `--no-build-isolation`, pip uses the PEP 517 backend in that environment. The offline macOS installation checks that ran without `ensurepip` used the 1.1.56 wheel and sdist.
+`init` only creates a new workspace. To inspect this one again, repeat the last command. For a new demo, use a different, unused workspace path.
 
-[Installation and prerequisites](docs/INSTALL.md) · [Workflow commands](docs/WORKFLOWS.md) · [Release notes](docs/RELEASE-NOTES.md) · [Platform limits](docs/PLATFORMS.md)
+Building from the source distribution (`ai_engineering_os-1.1.61.tar.gz`) also requires the [pinned build tools](pyproject.toml) in a separate environment. See [installation](docs/INSTALL.md).
 
-## Capabilities and boundaries
+## Commands and examples
 
-- Keep discussion, local draft, Backlog publication, execution approval and human completion separate.
-- Preserve request identity, exact content bindings, immutable receipts and unknown-outcome holds.
-- Hold one domain writer and revalidate paths, package contents and effect authority at existing boundaries.
-- Return the current runner tick's exact validated handoff; refuse missing, held or mismatched results.
-- Use explicit mock decisions without calling a real provider. The mock console has no native or service dispatch.
-- Keep private rendered-source bindings in reviewed inputs, outside public defaults.
+To see exactly when execution becomes possible, use the same virtual environment and a second workspace. The sample asks for a design that preserves Unicode book titles. No reading list application is built.
 
-The ordinary mock work limit remains 3 seconds, with the registered outer and shared limits unchanged. Package verification independently enumerates included files and freshly hashes complete bytes. It prunes only the existing `tests`, `__pycache__` and `vendor` exclusions, and excludes `package-files.json` from its own hash map. There is no cross-call authority cache. Corrupt SQLite data is rejected without resetting or repairing it.
-
-To try the [portable mock workflow](docs/WORKFLOWS.md#portable-mock-workflow), start a fresh mock workspace. The guide locates the discussion JSON in either a source export or the installed package and walks through separate decisions for publication and execution. See [chat-first workflow](docs/conversation.md), [workflow state](docs/WORKFLOW-STATE.md) and [recovery](docs/RECOVERY.md).
-
-Reinstalling the original wheel in the original mock environment can restore access to that workspace. Existing project state stays bound to its original workspace and creating source. App-managed upgrades use reviewed evolution on the original domain. [Upgrade and rollback](docs/UPGRADES.md)
-
-## Maintainer and native routes
-
-The guarded `ai-engineering-os` and `aios` entries intentionally refuse with `REVIEWED_INSTALLATION_REQUIRED` without a reviewed native entry. Do not bypass that guard with source_loader or a direct bootstrap.
-
-Conditional native commands and exact authority, provenance, policy, receipt and deadline requirements belong in [staging admission](docs/STAGING-ADMISSION.md), [integrated staging](docs/integrated-staging.md) and [runtime trust](docs/RUNTIME-TRUST.md). These templates are not runnable defaults or execution permission. Runtime provenance, linker/dependency and implicit-signing facts, private source rendering and the complete actual runtime layout must be resolved before selecting a genuine integrated operation.
-
-[Discovery contracts](docs/dependency-discovery.md) and [object observation](docs/object-observation.md) distinguish saved data, synthetic source tests and genuine native results. Cache count/aggregate limits are completed checkpoints; transient peak is not measured. An accepted single object does not establish two-object/link/materialization, installation, ABI, App or GUI acceptance.
-
-## Source tests and packaging
-
-From an audited source export with its local build dependencies already installed:
+### 1. Save the discussion and inspect the draft
 
 ```sh
-python3.12 -B tools/build_release.py --output /absolute/owned/new-build
-python3.12 -B tools/verify_release.py /absolute/owned/new-build --output /absolute/owned/new-validation
+ws="$PWD/reading-list"
+ai-engineering-os-mock init --mode mock --root "$ws"
+sample="$(python -I -B -c 'from importlib.resources import files; print(files("bridge.mac_local").joinpath("data", "examples", "discussion.json"))')"
+ai-engineering-os-mock draft --workspace "$ws" --input "$sample"
+ai-engineering-os-mock preview --workspace "$ws"
 ```
 
-The build emits wheel, sdist, source ZIP/TAR and a release manifest. Source distributions include runnable synthetic Python/JavaScript tests and helpers; the wheel contains the runtime package, data and console entries. It does not contain source-test tools or a Node runtime.
+The preview identifies the request and hashes the specification and task packet. Saving a draft grants no permission to publish or execute it.
 
-Both TARs use zero owner and group IDs, empty owner and group names, and fixed timestamps. The verifier checks the physical TAR headers before extraction. The testing guide includes the four-artifact rebuild comparison.
-
-Run focused fresh-validation controls using the installed environment's Python:
+### 2. Approve publication and check the backlog
 
 ```sh
-python -I /absolute/audited/source/tests/test_fresh_validation.py
+ai-engineering-os-mock approval publish --confirm-mock-decision --workspace "$ws"
+ai-engineering-os-mock publish --workspace "$ws"
+ai-engineering-os-mock readback --workspace "$ws"
 ```
 
-The [testing guide](docs/TESTING.md) documents registered ordinary-route tests and their pinned Python/Node prerequisites. Required results depend on real collection and complete bound receipts, not exit zero alone. Whole-host tail/later-sink bounds remain qualified unknowns. Privacy screening covers selected literals and patterns; it is not a comprehensive confidentiality guarantee.
+**Pause here.** The task is assigned. The `execute` count is still zero. Publication approval applies to the content you previewed.
 
-## Remaining limits
+### 3. Approve execution separately
 
-The mock quick start exercises the portable console on the host where you run it. The 1.1.59 wheel and sdist passed offline mock validation on Ubuntu arm64. Three of its four fresh macOS cases finished within 35 seconds. The active-successor case reached the deadline. The 1.1.61 artifacts require their own platform results. Native App installation, GUI operation, service and login recovery, and authenticated delivery to the original conversation each require separate verification. Windows support, automatic legacy-state import and general Chat attachment transfer remain outside the verified scope. Unknown remote outcomes stay on hold. [Dated release verification](docs/PLATFORMS.md#dated-release-verification)
+```sh
+ai-engineering-os-mock approval execute --confirm-mock-decision --workspace "$ws"
+ai-engineering-os-mock execute --workspace "$ws"
+ai-engineering-os-mock readback --workspace "$ws"
+```
 
-[MIT license](LICENSE) covers original code. [NOTICE](NOTICE) preserves third-party attribution and exclusions for private evidence, credentials and user content. See [architecture](docs/ARCHITECTURE.md) and the [desktop guide](desktop/README.md).
+This decision also identifies the published issue. Compare the two readbacks.
 
-[Runtime representation](docs/runtime-representation.md) documents the compact source contract, synthetic scale evidence and unchanged byte limits. Native consumer execution remains unverified.
+| Saved mock effects | Create | Assign | Execute |
+| --- | ---: | ---: | ---: |
+| After publication | 1 | 1 | 0 |
+| After execution | 1 | 1 | 1 |
+
+`readback` defaults to the current request. Pass `--request-id` with a saved ID to inspect an earlier one. The step-by-step example stops at execution. Use `demo` in a fresh workspace to see how the workflow checks a simulated reviewer decision and handoff before human review.
+
+## Verification and limits
+
+- **Linux.** The frozen wheel and source distribution underwent offline installation, mock, and recovery checks in an isolated Linux environment. The examples above were also exercised with the wheel on Ubuntu under WSL. These checks cover local mock behavior only.
+- **Native Windows is unsupported.** The wheel installed, but the console failed at startup because Windows lacks `fcntl`. WSL runs the Linux build of Python.
+- **Outside this preview.** Native deployment, a signed or notarized macOS app, service recovery after login or reboot, in-place upgrades, full rollback, live Work Relay pairing, delivery to a real conversation, and production execution remain unverified. Use disposable test data and keep existing installations separate.
+
+The [release notes and SHA-256 values](https://github.com/WilliamDJJ/AI-Engineering-OS/releases/tag/v1.0-preview.1) identify all four original downloads. The tag preserves the exact source used for the packages. The default branch adds this guide.
+
+## Documentation
+
+| To learn about | Start with |
+| --- | --- |
+| Requests, approvals, and readback | [Mock walkthrough](docs/WORKFLOWS.md#portable-mock-workflow) · [Workflow state](docs/WORKFLOW-STATE.md) |
+| How records and review fit together | [Architecture](docs/ARCHITECTURE.md) · [Conversation contract](docs/conversation.md) |
+| Installation and its limits | [Installation](docs/INSTALL.md) · [Platform requirements](docs/PLATFORMS.md) · [Recovery](docs/RECOVERY.md) |
+| Reproducing checks | [Testing](docs/TESTING.md) · [Security](docs/SECURITY.md) |
+
+## Contributing
+
+Include the Python version, platform, exact mock command, and expected and observed counts in a bug report. Use synthetic examples and remove private paths and credentials. For code changes, follow the [contribution guide](docs/CONTRIBUTING.md) and test the affected entry point.
+
+## License
+
+Original code is licensed under [MIT](LICENSE). See [NOTICE](NOTICE) for third-party attributions and scope.
