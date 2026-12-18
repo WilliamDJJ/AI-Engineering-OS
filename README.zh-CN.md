@@ -1,18 +1,54 @@
-[English](README.md) | [简体中文](README.zh-CN.md)
+<p align="center"><img src="docs/assets/aios-hero.zh-CN.svg" width="100%" alt="AI Engineering OS · 多阶段 AI 工程自动化与可复核决策"></p>
 
-# AI Engineering OS
+<p align="center">
+  <a href="#离线-mock-快速开始"><img src="docs/assets/try.svg" width="164" alt="Try the Offline Demo"></a>
+  <a href="https://github.com/WilliamDJJ/AI-Engineering-OS/releases/tag/v1.1.61-preview.1"><img src="docs/assets/download.svg" width="156" alt="Download Preview"></a>
+  <a href="docs/RESEARCH.zh-CN.md"><img src="docs/assets/research.svg" width="180" alt="Research &amp; Evidence"></a>
+  <a href="README.md"><img src="docs/assets/english.svg" width="110" alt="English"></a>
+</p>
 
-面向需要保留项目草稿、明确区分发布与执行授权、并由独立审查者核验交接结果的本地工程工作流。请求历史和明确授权先于外部操作。
+<p align="center">
+  <a href="https://github.com/WilliamDJJ/AI-Engineering-OS/releases/tag/v1.1.61-preview.1"><img src="docs/assets/version.svg" width="149" alt="1.1.61 Preview 1"></a>
+  <a href="#离线-mock-快速开始"><img src="docs/assets/python.svg" width="110" alt="Python 3.12"></a>
+  <a href="LICENSE"><img src="docs/assets/license.svg" width="105" alt="MIT license"></a>
+  <a href="#验证范围"><img src="docs/assets/offline.svg" width="128" alt="Offline Mock"></a>
+</p>
 
-**版本：** 1.1.61 · **许可证：** 原创代码采用 MIT · **运行环境：** Python 3.12
+<p align="center"><a href="README.md">English</a> · <strong>简体中文</strong><br>
+<a href="#离线-mock-快速开始">运行演示</a> · <a href="https://github.com/WilliamDJJ/AI-Engineering-OS/releases/tag/v1.1.61-preview.1">预发布页</a> · <a href="docs/RESEARCH.zh-CN.md">研究与证据</a> · <a href="#下载与校验">下载与校验</a> · <a href="#验证范围">验证范围</a></p>
 
-独立 mock 命令仅处理自有的合成工作区，不读取真实账号、不调用真实 provider，也不执行原生操作。原生安装、App/GUI、服务恢复和登录/重启分别需要独立审核。修改后的版本必须重新验证 Linux 已安装入口；源码可移植性不等于 Linux 原生验收。
+**AI Engineering OS** 研究如何让 AI 在明确的约束下自动推进多阶段工程工作，并让人能复查每个决定、实际执行的操作和支持结论的证据。
 
-[桌面 wheel 选择与 App 输入](desktop/README.md#desktop-install)
+**版本：** 1.1.61 · **公开预览** · 使用 Python 3.12 在本地体验离线模拟流程，无需模型密钥、账号或线上服务。
+
+## AI 在什么情况下可以继续工作？
+
+假设 AI 已经开始修改代码，进程却在返回结果前中断了。应该重试、从上次进度继续，还是停下来等人判断？仅凭一条缺失的回复，无法确定操作是否已经发生。
+
+**研究场景**　只允许 AI 修改解析器，要求对外接口保持不变，并通过一组预先确定的测试。先让流程完整运行一次作为对照，再用相同输入重跑，在保存结果后立即中断。由独立审查者对比两次的代码差异、测试结果和保存的执行记录。团队据此决定继续、调整方案，或在证据矛盾时停止。
+
+![两条流程。公开模拟演示记录授权和模拟操作。研究方案对比正常运行与中断运行，由人根据独立复核结果决定下一步。](docs/assets/aios-flow.zh-CN.svg)
+
+**离线演示**可以让你查看系统如何记录决策、检查模拟交接结果。上面的解析器实验是研究设计，演示不会修改你的项目或自动完成这项实验。[查看研究问题与证据](docs/RESEARCH.zh-CN.md)
 
 ## 离线 mock 快速开始
 
-安装 wheel 需要一个**全新、干净且已具备 pip 的 Python 3.12 虚拟环境**。先按可信发布清单核对本地 wheel 的 SHA-256，再使用该环境的 `python`。
+使用 Linux 或 WSL 中的 Ubuntu，准备好 **Python 3.12**、`venv` 和 `pip`。把 [预览版 wheel](https://github.com/WilliamDJJ/AI-Engineering-OS/releases/download/v1.1.61-preview.1/ai_engineering_os-1.1.61-py3-none-any.whl) 放进 Linux 文件系统上的一个新目录，在该目录打开终端。后续步骤均可离线完成。
+
+**1. 校验下载文件。** 只有显示 `OK` 才继续。
+
+```bash
+echo 'efbfde26fc3645d94b6ff453f557f5328ec5c1cc3b047b1119fd3f39f79aba5b  ai_engineering_os-1.1.61-py3-none-any.whl' | sha256sum -c -
+```
+
+**2. 创建独立环境。** 后续命令都在同一个终端执行。
+
+```bash
+python3.12 -m venv .venv
+. .venv/bin/activate
+```
+
+**3. 运行内置的离线阅读清单示例。** 演示会准备示例规格，分别模拟发布和执行批准，再检查模拟审查结果。`init` 需要一个尚不存在的工作区目录。
 
 ```sh
 python -I -m pip --isolated --require-virtualenv install --no-index --no-deps --no-build-isolation --no-compile --disable-pip-version-check --no-cache-dir ./ai_engineering_os-1.1.61-py3-none-any.whl
@@ -23,60 +59,50 @@ ai-engineering-os-mock demo --workspace "$PWD/mock-workspace"
 ai-engineering-os-mock readback --workspace "$PWD/mock-workspace"
 ```
 
-命令入口必须来自同一个虚拟环境。`init` 只接受尚不存在的目标，不会重置已有工作区。`demo` 各记录一次合成的 create、assign 和 execute 效果，再返回经过验证的交接；这不是人工验收。`readback` 读取保存的请求和 mock 效果计数。mock doctor 核查已安装的可移植包，不代表原生安装或桌面 App doctor。
+**怎样看结果？** 这次模拟执行了一次，生产操作数为零，人工验收仍未完成。下图来自实际离线运行，只显示选定字段，省略了路径和身份信息。
 
-核验 1.1.61 的本地构建，请使用下方源码测试与打包章节的命令。验证 sdist 时，先核对其摘要，在第二个干净环境中准备 `pyproject.toml` 固定的本地构建工具，再将同一安装命令的文件参数换为 `./ai_engineering_os-1.1.61.tar.gz`。使用 `--no-build-isolation` 时，pip 调用该环境中的 PEP 517 后端。历史 macOS 离线安装验证使用的是 1.1.56 的 wheel 和 sdist，均未使用 `ensurepip`。
+![离线阅读清单实录。模拟创建、指派和执行各一次，生产操作为零，人工验收为否。](docs/assets/aios-demo.png)
 
-[安装与前提](docs/INSTALL.md) · [工作流命令](docs/WORKFLOWS.md) · [版本记录](docs/RELEASE-NOTES.md) · [平台限制](docs/PLATFORMS.md)
+<details>
+<summary>从自己的工作区打印图中的字段</summary>
 
-## 能力与边界
-
-- 区分讨论、本地草稿、Backlog 发布、执行批准和人工完成。
-- 保留请求身份、精确内容绑定、不可变回执和未知结果暂停状态。
-- 保持单一 domain 写入者，在原有边界重新验证路径、包内容与效果授权。
-- 返回当前 runner tick 实际验证的交接；缺失、暂停或不匹配时拒绝。
-- 使用明确的 mock 决策，不调用真实 provider；mock 入口不能派发原生或服务操作。
-- 私有渲染源码绑定留在审核过的输入中，不进入公共默认值。
-
-普通 mock 工作时限仍为 3 秒，登记的外层与共享时限不变。包验证独立枚举纳入范围的文件，并每次完整读取、计算摘要；仅剪除原有 `tests`、`__pycache__`、`vendor` 排除目录，且不把 `package-files.json` 纳入自身摘要表。不存在跨调用授权缓存。SQLite 损坏会被拒绝，不自动重置或修复。
-
-请在新的模拟工作区中试用[离线模拟工作流](docs/WORKFLOWS.md#portable-mock-workflow)。指南说明如何从源码导出包或已安装的包中找到讨论示例 JSON，并分别确认发布和执行。参见[对话工作流](docs/conversation.md)、[状态说明](docs/WORKFLOW-STATE.md)和[恢复](docs/RECOVERY.md)。
-
-模拟项目更换软件包版本后，可在原环境重新安装原版 wheel，恢复对原工作区的访问。已有项目仍绑定原工作区和创建时的源码。由 App 管理的项目需在原域内按已审核的升级流程保留数据。[升级与回退](docs/UPGRADES.md)
-
-## 维护者与原生路线
-
-没有经过审核的原生入口时，`ai-engineering-os` 和 `aios` 应以 `REVIEWED_INSTALLATION_REQUIRED` 拒绝。不得使用 source_loader 或直接 bootstrap 绕过保护。
-
-条件式原生命令及精确授权、来源、策略、回执和时限要求见[staging admission](docs/STAGING-ADMISSION.md)、[集成 staging](docs/integrated-staging.md)和[运行时信任](docs/RUNTIME-TRUST.md)。这些模板不是可直接运行的默认配置，也不授予执行权限。实际集成操作前，仍须解决运行时来源、链接输入与隐式签名、私有源码渲染和完整真实运行时布局等问题。
-
-[依赖发现](docs/dependency-discovery.md)和[单对象观察](docs/object-observation.md)区分保存的数据、合成源码测试与真实原生结果。缓存数量和总量限制是完成时的检查点，瞬时峰值未测量。单个对象通过不等于双对象、链接、物化、安装、ABI、App 或 GUI 通过。
-
-## 源码测试与打包
-
-在已审核的源码导出中，提前准备好本地构建依赖：
-
-```sh
-python3.12 -B tools/build_release.py --output /absolute/owned/new-build
-python3.12 -B tools/verify_release.py /absolute/owned/new-build --output /absolute/owned/new-validation
+```bash
+ai-engineering-os-mock readback --workspace "$PWD/mock-workspace" |
+  python -c 'import json, sys
+r = json.load(sys.stdin)
+s = r["result"]
+print(s["request"]["data"]["title"])
+print("Mock actions", s["mock_effects"])
+print("Production actions", r["production_effects"])
+print("Human acceptance", s["request"]["handoff"]["human_done"])'
 ```
 
-构建生成 wheel、sdist、源码 ZIP/TAR 和发布清单。源码发行包包含可运行的合成 Python/JavaScript 测试及辅助文件；wheel 仅包含运行包、数据和命令入口，不携带源码测试工具或 Node 运行时。
+</details>
 
-两份 TAR 的用户和组 ID 均为零，用户和组名均为空，时间戳固定。验证器会在解包前检查原始 TAR 头。测试指南包含四件制品的重建比对方法。
+想观察任务在哪一步等待授权，可以跟着[分步演示](docs/WORKFLOWS.md#portable-mock-workflow)分别批准发布和执行。若要从 `ai_engineering_os-1.1.61.tar.gz` 构建，请在另一套独立环境中准备[指定版本的构建工具](pyproject.toml)。
 
-使用已安装环境的 Python 运行聚焦的重新验证测试：
+## 下载与校验
 
-```sh
-python -I /absolute/audited/source/tests/test_fresh_validation.py
-```
+| 原始附件 | 用途 |
+| --- | --- |
+| [Python wheel](https://github.com/WilliamDJJ/AI-Engineering-OS/releases/download/v1.1.61-preview.1/ai_engineering_os-1.1.61-py3-none-any.whl) | 运行演示。首次体验只需要这一个文件。 |
+| [源码 ZIP](https://github.com/WilliamDJJ/AI-Engineering-OS/releases/download/v1.1.61-preview.1/ai-engineering-os-1.1.61-source.zip) · [源码 TAR](https://github.com/WilliamDJJ/AI-Engineering-OS/releases/download/v1.1.61-preview.1/ai-engineering-os-1.1.61-source.tar.gz) | 阅读冻结版本的实现、测试和示例。 |
+| [Python 源码发行包](https://github.com/WilliamDJJ/AI-Engineering-OS/releases/download/v1.1.61-preview.1/ai_engineering_os-1.1.61.tar.gz) | 在本地构建 Python 包。 |
 
-[测试说明](docs/TESTING.md)列出登记的普通入口测试及固定 Python/Node 前提。成功需要真实进程回收和完整绑定回执，不能只依据退出码 0。整个宿主尾部及后续输出接收边界仍有已说明的未知项。隐私筛查仅覆盖选定字面值和模式，不是全面保密保证。
+运行 `sha256sum 文件名`，对照[四件原始附件的 SHA-256 和字节数](https://github.com/WilliamDJJ/AI-Engineering-OS/releases/tag/v1.1.61-preview.1)。标签保留了冻结源码，最新首页和研究概览位于 `main` 分支。
 
-## 仍待验证
+## 验证范围
 
-mock 快速开始在实际运行命令的主机上验证便携控制台。1.1.59 的 wheel 和 sdist 通过了 Ubuntu arm64 离线 mock 验证。该版本的四个 macOS 全新状态用例中，三个在 35 秒内完成，活动后继任务用例达到时限。1.1.61 需要针对本版本制品单独进行平台验证。原生 App 安装、GUI 操作、服务与登录恢复、到原对话的认证交付均需分别核验。Windows、自动导入旧状态及普通 Chat 附件传递仍在已验证范围之外。远程结果未知时保持暂停。[按日期查看版本验证表](docs/PLATFORMS.md#dated-release-verification)
+- **已核查**　1.1.61 wheel 的离线演示已在 WSL Ubuntu 和 Python 3.12 环境运行。[证据说明](docs/RESEARCH.zh-CN.md)分别列出这次演示、中断对照和交接测试的条件及局限。
+- **原生 Windows 暂不支持**　原生 Windows Python 能安装 wheel，但启动时无法导入 `fcntl`。请使用 Linux 环境。
+- **仍待验证**　真实 Work Relay、生产执行、macOS 签名或公证安装、原生服务恢复及完整回滚均未完成验收。请使用独立的测试环境。
 
-原创代码采用 [MIT](LICENSE)；[NOTICE](NOTICE)保留第三方署名及私有证据、凭据和用户内容的排除说明。另见[架构](docs/ARCHITECTURE.md)和[桌面指南](desktop/README.md)。
+[架构](docs/ARCHITECTURE.md) · [工作流状态](docs/WORKFLOW-STATE.zh-CN.md) · [测试](docs/TESTING.md) · [平台限制](docs/PLATFORMS.md) · [恢复](docs/RECOVERY.md)
 
-[运行时表示](docs/runtime-representation.md)说明紧凑源码契约、合成规模证据和不变的字节限制；原生消费者执行仍未验证。
+## 参与研究
+
+欢迎提供可复查的实验记录。请说明版本、环境、预期结果、正常对照、中断位置，以及重新打开工作区后观察到的差异。使用合成数据，移除身份信息和私有路径。详见[贡献指南](docs/CONTRIBUTING.md)。
+
+## 许可证
+
+原创代码采用 [MIT 许可证](LICENSE)。第三方声明见 [NOTICE](NOTICE)。

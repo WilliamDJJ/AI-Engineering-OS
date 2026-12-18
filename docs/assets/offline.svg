@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 26" width="128" height="26" role="img" aria-label="Mode Offline Mock">
+<title>Mode Offline Mock</title>
+<rect x="0" y="0" width="128" height="26" rx="6" fill="#30394a" stroke="none" stroke-width="1" />
+<path d="M47 0H122q6 0 6 6v14q0 6-6 6H47Z" fill="#05665f"/><text x="23.5" y="17.5" font-family="Segoe UI, Arial, Microsoft YaHei, PingFang SC, sans-serif" font-weight="550" font-size="12.5" fill="#fff" text-anchor="middle" >Mode</text>
+<text x="87.5" y="17.5" font-family="Segoe UI, Arial, Microsoft YaHei, PingFang SC, sans-serif" font-weight="600" font-size="12.3" fill="#fff" text-anchor="middle" >Offline Mock</text>
+
+</svg>

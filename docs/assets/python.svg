@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 116 26" width="116" height="26" role="img" aria-label="Python 3.12">
+<title>Python 3.12</title>
+<rect x="0" y="0" width="116" height="26" rx="6" fill="#30394a" stroke="none" stroke-width="1" />
+<path d="M68 0H110q6 0 6 6v14q0 6-6 6H68Z" fill="#205b9d"/><text x="34.0" y="17.5" font-family="Segoe UI, Arial, Microsoft YaHei, PingFang SC, sans-serif" font-weight="550" font-size="12.5" fill="#fff" text-anchor="middle" >Python</text>
+<text x="92.0" y="17.5" font-family="Segoe UI, Arial, Microsoft YaHei, PingFang SC, sans-serif" font-weight="600" font-size="12.3" fill="#fff" text-anchor="middle" >3.12</text>
+
+</svg>

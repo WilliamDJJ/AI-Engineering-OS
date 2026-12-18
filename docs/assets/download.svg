@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 44" width="176" height="44" role="img" aria-label="Download Preview">
+<title>Download Preview</title>
+<rect x="1" y="1" width="174" height="42" rx="9" fill="#102d42" stroke="#399289" stroke-width="1.5" />
+<path d="M10 1V13M4 8L10 14 16 8M2 15V19H18V15" stroke="#5fe8df" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(10 12)"/>
+<text x="103.0" y="27.3" font-family="Segoe UI, Arial, Microsoft YaHei, PingFang SC, sans-serif" font-weight="650" font-size="14.2" fill="#f5faff" text-anchor="middle" >Download Preview</text>
+
+</svg>

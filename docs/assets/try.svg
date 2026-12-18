@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 44" width="184" height="44" role="img" aria-label="Try the Offline Demo">
+<title>Try the Offline Demo</title>
+<rect x="1" y="1" width="182" height="42" rx="9" fill="#63ebd6" stroke="#63ebd6" stroke-width="1.5" />
+<path d="M3 2L17 10 3 18Z" stroke="#092339" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(10 12)"/>
+<text x="107.0" y="27.3" font-family="Segoe UI, Arial, Microsoft YaHei, PingFang SC, sans-serif" font-weight="650" font-size="14.2" fill="#092339" text-anchor="middle" >Try the Offline Demo</text>
+
+</svg>
