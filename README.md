@@ -1,11 +1,63 @@
-<p align="center"><img src="docs/assets/aios-hero.svg" width="100%" alt="AI Engineering OS · Auditable automation for multi-stage AI engineering"></p>
+<p align="center"><img src="docs/assets/aios-integration-hero.svg" width="100%" alt="AI Engineering OS · Multica × Codex Local · From discussion to an implemented project"></p>
+<p align="center"><strong>Plan in Codex Local. Build and review in Multica. Check the result in the original conversation.</strong></p>
 
 <p align="center">
-  <a href="#offline-mock-quick-start"><img src="docs/assets/try.svg" width="164" alt="Try the Offline Demo"></a>
-  <a href="https://github.com/WilliamDJJ/AI-Engineering-OS/releases/tag/v1.1.61-preview.1"><img src="docs/assets/download.svg" width="156" alt="Download Preview"></a>
-  <a href="docs/RESEARCH.md"><img src="docs/assets/research.svg" width="180" alt="Research &amp; Evidence"></a>
-  <a href="README.zh-CN.md"><img src="docs/assets/chinese.svg" width="110" alt="简体中文"></a>
+  <a href="docs/INTEGRATION-TRACE.md"><img src="docs/assets/view-case.svg" width="168" alt="See the real project"></a>
+  <a href="docs/NATIVE-INTEGRATION.md"><img src="docs/assets/setup-integration.svg" width="192" alt="Set up Multica + Codex"></a>
+  <a href="#offline-mock-quick-start"><img src="docs/assets/try-offline.svg" width="168" alt="Try the offline demo"></a>
+  <a href="README.zh-CN.md"><img src="docs/assets/chinese.svg" width="106" alt="简体中文"></a>
 </p>
+
+<p align="center">
+<a href="docs/INTEGRATION-TRACE.md">Real project</a> · <a href="docs/NATIVE-INTEGRATION.md">Native setup</a> · <a href="docs/MULTICA-SQUAD-SETUP.md">Squad roles</a> · <a href="#offline-mock-quick-start">Offline demo</a> · <a href="docs/RESEARCH.md">Research &amp; evidence</a> · <a href="#downloads-and-checksums">Downloads</a> · <a href="#verification-and-limits">Verification</a> · <a href="README.zh-CN.md">简体中文</a>
+</p>
+
+**AI Engineering OS** studies how to automate multi-stage AI engineering while keeping decisions, execution, and evidence auditable. **Codex Local** holds the original discussion. **Multica** coordinates the agents that build and review the work. **AIOS** links each action to the agreed scope and the evidence it leaves behind.
+
+**Version:** 1.1.61 · The source includes the integration entry points. The [downloadable preview](#offline-mock-quick-start) runs offline.
+
+## A real project from the original Mac workflow
+
+The team built a **UTF-8 text counter**. It had to count lines, words, and Unicode code points, return deterministic JSON, and leave input files untouched. The original Codex Local session then checked the records of what the team delivered.
+
+<p align="center"><img src="docs/assets/aios-integration-flow.svg" alt="Codex Local captures the discussion. AIOS separates publication and execution. Multica builds and reviews. The original session checks the handoff." width="100%"></p>
+
+| Stage | What the historical record shows |
+| --- | --- |
+| Scope and authorization | The team saved the requirements and previewed the work. The project entered **Backlog with zero runs**. Execution required a separate approval. |
+| Implementation | The Multica **Builder** delivered a Python CLI, documentation, and tests. All 11 recorded test methods passed. |
+| Independent review | A different Multica **Reviewer** checked the same frozen implementation and found no blocking issues. |
+| Return to Codex Local | The original session passed **26/26 local readback checks** against preserved records. The handoff stopped at **In Review**. Only a person could mark it **Done**. |
+
+[Read the case and its evidence limits](docs/INTEGRATION-TRACE.md) · [Explore the interruption experiments](docs/RESEARCH.md)
+
+The 26 checks covered the local return and usage evidence for this case. They did not include a fresh server query, a rerun on 1.1.61, or a Work Cloud callback.
+
+## Connect Multica and Codex Local
+
+Start with the [native integration guide](docs/NATIVE-INTEGRATION.md). This route requires your own authorized macOS environment and Multica resources. Work Cloud Relay is optional and separate.
+
+1. **Identify the workspace.** Check the [authenticated CLI profile, runtime, daemon, and project resource](docs/INSTALL.md#existing-authentication-and-runtime-discovery) before binding anything.
+2. **Set up the squad.** Use the [role and handoff rules](docs/MULTICA-SQUAD-SETUP.md) to assign Lead, Architect, Builder, and Reviewer responsibilities. Keep the Builder and Reviewer distinct.
+3. **Prepare a new environment.** The [native setup templates](docs/NATIVE-SETUP.md) contain placeholders. A real installation needs verified identities, explicit authorization, and independent review. Existing installations have a [separate upgrade path](docs/UPGRADES.md).
+4. **Work from the original conversation.** Follow the [capture and return guide](docs/conversation.md) and [project workflow](docs/WORKFLOWS.md#existing-native-project). Check the backlog before approving execution. If a reply is lost, reconcile the saved operation before retrying.
+
+<details>
+<summary>Inspect the source for each stage</summary>
+
+| Stage | Implementation and checks |
+| --- | --- |
+| Capture | [Summary](.agents/skills/aios-summary/SKILL.md) · [Submit](.agents/skills/aios-submit/SKILL.md) · [Conversation coordinator](bridge/mac_local/conversation.py) |
+| Register and preview | [Initialization](bridge/mac_local/initializer.py) · [Specification](bridge/mac_local/local.py) · [Project setup](bridge/mac_local/desktop_workflow.py) |
+| Publish and execute | [Multica transport](bridge/mac_local/provider.py) · [Workflow](bridge/mac_local/workflow.py) · [Native operations](bridge/mac_local/native.py) |
+| Review | [Review records](bridge/mac_local/native_comments.py) · [Evidence inventory](tests/test_review_inventory.py) · [Review transitions](tests/test_review_transition.py) |
+| Read back the result | [Conversation recovery](tests/test_conversation_repair.py) · [Handoff checks](tests/test_native_handoff.py) |
+| Prepare a deployment | [Native templates](tools/native_templates.py) · [Conversation templates](tools/conversation_templates.py) · [Recovery](docs/RECOVERY.md) |
+| Separate Work Cloud route | [Client](bridge/mac_local/work_client.py) · [Pairing interface](bridge/mac_local/data/entry/pairing_mcp.js) · [Transport](bridge/mac_local/relay_transport.py) · [Scope and limits](docs/WORK-CLIENT.md) |
+
+</details>
+
+## Offline mock quick start
 
 <p align="center">
   <a href="https://github.com/WilliamDJJ/AI-Engineering-OS/releases/tag/v1.1.61-preview.1"><img src="docs/assets/version.svg" width="149" alt="1.1.61 Preview 1"></a>
@@ -14,24 +66,7 @@
   <a href="#verification-and-limits"><img src="docs/assets/offline.svg" width="128" alt="Offline Mock"></a>
 </p>
 
-<p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a><br>
-<a href="#offline-mock-quick-start">Quick start</a> · <a href="https://github.com/WilliamDJJ/AI-Engineering-OS/releases/tag/v1.1.61-preview.1">Preview release</a> · <a href="docs/RESEARCH.md">Research &amp; evidence</a> · <a href="#downloads-and-checksums">Downloads</a> · <a href="#verification-and-limits">Verification</a></p>
-
-**AI Engineering OS** investigates how to automate multi-stage AI engineering while keeping decisions, execution, and evidence auditable.
-
-**Version:** 1.1.61 · **Public preview** · Run a synthetic workflow locally with Python 3.12. No model key, account, or live service is required.
-
-## When is it safe for an AI agent to continue?
-
-An agent has started a change. The process stops before it can report back. Should it retry, pick up where it left off, or wait for a person? A missing reply alone cannot tell us whether the action already happened.
-
-**Research scenario.** Suppose an agent may change a parser but must preserve its public API and pass a fixed set of tests. Run a baseline without interruption. Repeat with the same inputs, cutting the run just after it saves a result. An independent reviewer compares the changes, test results, and saved records. The team can then continue, revise the approach, or stop if the evidence conflicts.
-
-![Two tracks. The public mock records approvals and simulated actions. The research design compares a control with an interrupted run before a human decides.](docs/assets/aios-flow.svg)
-
-The **offline demo** shows how the workflow records decisions and checks a simulated handoff. The parser experiment above is a research design. The demo does not modify a codebase or run that experiment. [Explore the research questions and evidence](docs/RESEARCH.md).
-
-## Offline mock quick start
+This synthetic reading list example runs without a Multica account, a model key, or a live service. It does not rerun the text counter project.
 
 Use Linux or Ubuntu under WSL with **Python 3.12**, `venv`, and `pip`. Put the [preview wheel](https://github.com/WilliamDJJ/AI-Engineering-OS/releases/download/v1.1.61-preview.1/ai_engineering_os-1.1.61-py3-none-any.whl) in a fresh directory on the Linux filesystem. Open a terminal there. Everything below runs offline.
 
@@ -89,7 +124,7 @@ To see where execution waits for permission, follow the [step-by-step mock walkt
 | [Source ZIP](https://github.com/WilliamDJJ/AI-Engineering-OS/releases/download/v1.1.61-preview.1/ai-engineering-os-1.1.61-source.zip) · [Source TAR](https://github.com/WilliamDJJ/AI-Engineering-OS/releases/download/v1.1.61-preview.1/ai-engineering-os-1.1.61-source.tar.gz) | Inspect the frozen implementation, tests, and examples. |
 | [Python source distribution](https://github.com/WilliamDJJ/AI-Engineering-OS/releases/download/v1.1.61-preview.1/ai_engineering_os-1.1.61.tar.gz) | Build the package locally. |
 
-Compare `sha256sum FILE` with the [four original digests and byte counts](https://github.com/WilliamDJJ/AI-Engineering-OS/releases/tag/v1.1.61-preview.1). The tag preserves the frozen source. The research guides and new homepage live on `main`.
+Compare `sha256sum FILE` with the [four original digests and byte counts](https://github.com/WilliamDJJ/AI-Engineering-OS/releases/tag/v1.1.61-preview.1). The tag preserves the frozen source. The integration guides and case study are on `main`. The original downloads predate these documents.
 
 ## Verification and limits
 

@@ -1,11 +1,63 @@
-<p align="center"><img src="docs/assets/aios-hero.zh-CN.svg" width="100%" alt="AI Engineering OS · 多阶段 AI 工程自动化与可复核决策"></p>
+<p align="center"><img src="docs/assets/aios-integration-hero.svg" width="100%" alt="AI Engineering OS · Multica × Codex Local · 从讨论到实际交付"></p>
+<p align="center"><strong>从原会话提出需求，交给小队实现和独立审查，再把证据带回原会话。</strong></p>
 
 <p align="center">
-  <a href="#离线-mock-快速开始"><img src="docs/assets/try.svg" width="164" alt="Try the Offline Demo"></a>
-  <a href="https://github.com/WilliamDJJ/AI-Engineering-OS/releases/tag/v1.1.61-preview.1"><img src="docs/assets/download.svg" width="156" alt="Download Preview"></a>
-  <a href="docs/RESEARCH.zh-CN.md"><img src="docs/assets/research.svg" width="180" alt="Research &amp; Evidence"></a>
-  <a href="README.md"><img src="docs/assets/english.svg" width="110" alt="English"></a>
+  <a href="docs/INTEGRATION-TRACE.zh-CN.md"><img src="docs/assets/view-case.svg" width="168" alt="查看真实案例"></a>
+  <a href="docs/NATIVE-INTEGRATION.md"><img src="docs/assets/setup-integration.svg" width="192" alt="设置 Multica 与 Codex"></a>
+  <a href="#离线-mock-快速开始"><img src="docs/assets/try-offline.svg" width="168" alt="试用离线演示"></a>
+  <a href="README.md"><img src="docs/assets/english.svg" width="106" alt="English"></a>
 </p>
+
+<p align="center">
+<a href="docs/INTEGRATION-TRACE.zh-CN.md">真实案例</a> · <a href="docs/NATIVE-INTEGRATION.md">原生接入</a> · <a href="docs/MULTICA-SQUAD-SETUP.md">小队配置</a> · <a href="#离线-mock-快速开始">离线演示</a> · <a href="docs/RESEARCH.zh-CN.md">研究与证据</a> · <a href="#下载与校验">下载</a> · <a href="#验证范围">验证范围</a> · <a href="README.md">English</a>
+</p>
+
+**AI Engineering OS** 研究如何让 AI 自动推进多阶段工程工作，同时让人能核对批准了什么、实际执行了什么、独立审查验证了什么。**Codex Local** 保留项目原会话，**Multica** 负责小队分工与执行，**AIOS** 把项目规格、每次授权和执行证据关联起来。
+
+**版本：** 1.1.61 · 源码包含原生集成入口。[公开预览包](#离线-mock-快速开始)提供离线模拟体验。
+
+## 真实案例：一个在 Mac 上完成开发的 UTF-8 文本计数器
+
+需求是制作一个本地命令行工具，统计行数、按空白分隔的单词数和 Unicode 码点数，输出稳定的 JSON，且不得修改输入文件。小队交付了程序、说明和测试，原 Codex Local 会话随后核对了交付记录。
+
+<p align="center"><img src="docs/assets/aios-integration-flow.svg" alt="原生流程示意。Codex Local 保存讨论，AIOS 区分发布与执行批准，Multica 小队负责实现和复核，结果由原会话读回。" width="100%"></p>
+
+| 阶段 | 历史记录显示的结果 |
+| --- | --- |
+| 需求与授权 | 保存需求并预览任务。项目进入 **Backlog 时运行数为零**，之后再单独批准执行。 |
+| 实现与测试 | Multica 的 **Builder** 交付 Python 命令行工具、README 和测试。记录中的 11 个测试方法全部通过。 |
+| 独立审查 | 由另一位 **Reviewer** 复核同一份冻结成果，未发现阻塞问题。 |
+| 回到原会话 | 原 Codex Local 会话的 **26/26 项本地读回检查通过**。交接停在 **In Review**，尚未由人验收并标记为 **Done**。 |
+
+[查看案例与证据范围](docs/INTEGRATION-TRACE.zh-CN.md) · [查看中断与恢复实验](docs/RESEARCH.zh-CN.md)
+
+这 26 项只覆盖该案例的本地读回和使用情况检查。当时读回的是协调者保存的服务端记录。本次没有重新查询远端、用 1.1.61 重跑该项目或验证 Work Cloud 回传。
+
+## 接入 Multica 与 Codex Local
+
+先读[原生接入指南](docs/NATIVE-INTEGRATION.md)。这条路线需要你有权使用的 macOS 环境和 Multica 资源。Codex Local 本地接入无需开启 Work Cloud Relay。
+
+1. **确认工作区。** 按[身份与运行环境核对指南](docs/INSTALL.md#existing-authentication-and-runtime-discovery)检查已登录的 CLI 配置、工作区、运行时、守护进程和项目资源。
+2. **配置小队。** 按[角色分工与交接规则](docs/MULTICA-SQUAD-SETUP.md)分配 Lead、Architect、Builder 和 Reviewer。实现与独立审查必须由不同角色承担。
+3. **准备新环境。** [原生配置模板](docs/NATIVE-SETUP.md)使用占位信息。真实安装需要核实身份、明确授权和独立审查。已有安装请走[升级流程](docs/UPGRADES.md)。
+4. **从原会话推进工作。** 参照[会话接入与读回](docs/conversation.md)和[已有项目工作流](docs/WORKFLOWS.md#existing-native-project)。先核实 Backlog 状态，再单独批准执行。若响应丢失，先核对原操作结果，再决定是否重试。
+
+<details>
+<summary>逐环查看实现与测试入口</summary>
+
+| 环节 | 源码与检查 |
+| --- | --- |
+| 保存讨论 | [保存共识](.agents/skills/aios-summary/SKILL.md) · [提交计划](.agents/skills/aios-submit/SKILL.md) · [会话协调](bridge/mac_local/conversation.py) |
+| 注册与预览 | [初始化](bridge/mac_local/initializer.py) · [规格生成](bridge/mac_local/local.py) · [项目配置](bridge/mac_local/desktop_workflow.py) |
+| 发布与执行 | [Multica 通信](bridge/mac_local/provider.py) · [工作流](bridge/mac_local/workflow.py) · [原生操作](bridge/mac_local/native.py) |
+| 独立审查 | [审查记录](bridge/mac_local/native_comments.py) · [证据清单](tests/test_review_inventory.py) · [状态转换](tests/test_review_transition.py) |
+| 读回与交接 | [会话恢复](tests/test_conversation_repair.py) · [交接检查](tests/test_native_handoff.py) |
+| 准备部署 | [原生模板](tools/native_templates.py) · [会话模板](tools/conversation_templates.py) · [恢复指南](docs/RECOVERY.md) |
+| 单独的 Work Cloud 路线 | [客户端](bridge/mac_local/work_client.py) · [配对接口](bridge/mac_local/data/entry/pairing_mcp.js) · [通信实现](bridge/mac_local/relay_transport.py) · [适用范围](docs/WORK-CLIENT.md) |
+
+</details>
+
+## 离线 mock 快速开始
 
 <p align="center">
   <a href="https://github.com/WilliamDJJ/AI-Engineering-OS/releases/tag/v1.1.61-preview.1"><img src="docs/assets/version.svg" width="149" alt="1.1.61 Preview 1"></a>
@@ -14,24 +66,7 @@
   <a href="#验证范围"><img src="docs/assets/offline.svg" width="128" alt="Offline Mock"></a>
 </p>
 
-<p align="center"><a href="README.md">English</a> · <strong>简体中文</strong><br>
-<a href="#离线-mock-快速开始">运行演示</a> · <a href="https://github.com/WilliamDJJ/AI-Engineering-OS/releases/tag/v1.1.61-preview.1">预发布页</a> · <a href="docs/RESEARCH.zh-CN.md">研究与证据</a> · <a href="#下载与校验">下载与校验</a> · <a href="#验证范围">验证范围</a></p>
-
-**AI Engineering OS** 研究如何让 AI 在明确的约束下自动推进多阶段工程工作，并让人能复查每个决定、实际执行的操作和支持结论的证据。
-
-**版本：** 1.1.61 · **公开预览** · 使用 Python 3.12 在本地体验离线模拟流程，无需模型密钥、账号或线上服务。
-
-## AI 在什么情况下可以继续工作？
-
-假设 AI 已经开始修改代码，进程却在返回结果前中断了。应该重试、从上次进度继续，还是停下来等人判断？仅凭一条缺失的回复，无法确定操作是否已经发生。
-
-**研究场景**　只允许 AI 修改解析器，要求对外接口保持不变，并通过一组预先确定的测试。先让流程完整运行一次作为对照，再用相同输入重跑，在保存结果后立即中断。由独立审查者对比两次的代码差异、测试结果和保存的执行记录。团队据此决定继续、调整方案，或在证据矛盾时停止。
-
-![两条流程。公开模拟演示记录授权和模拟操作。研究方案对比正常运行与中断运行，由人根据独立复核结果决定下一步。](docs/assets/aios-flow.zh-CN.svg)
-
-**离线演示**可以让你查看系统如何记录决策、检查模拟交接结果。上面的解析器实验是研究设计，演示不会修改你的项目或自动完成这项实验。[查看研究问题与证据](docs/RESEARCH.zh-CN.md)
-
-## 离线 mock 快速开始
+这是合成的阅读清单示例。它不连接 Multica，不需要模型密钥或平台账号，也不会重跑上面的文本计数器项目。
 
 使用 Linux 或 WSL 中的 Ubuntu，准备好 **Python 3.12**、`venv` 和 `pip`。把 [预览版 wheel](https://github.com/WilliamDJJ/AI-Engineering-OS/releases/download/v1.1.61-preview.1/ai_engineering_os-1.1.61-py3-none-any.whl) 放进 Linux 文件系统上的一个新目录，在该目录打开终端。后续步骤均可离线完成。
 
@@ -89,7 +124,7 @@ print("Human acceptance", s["request"]["handoff"]["human_done"])'
 | [源码 ZIP](https://github.com/WilliamDJJ/AI-Engineering-OS/releases/download/v1.1.61-preview.1/ai-engineering-os-1.1.61-source.zip) · [源码 TAR](https://github.com/WilliamDJJ/AI-Engineering-OS/releases/download/v1.1.61-preview.1/ai-engineering-os-1.1.61-source.tar.gz) | 阅读冻结版本的实现、测试和示例。 |
 | [Python 源码发行包](https://github.com/WilliamDJJ/AI-Engineering-OS/releases/download/v1.1.61-preview.1/ai_engineering_os-1.1.61.tar.gz) | 在本地构建 Python 包。 |
 
-运行 `sha256sum 文件名`，对照[四件原始附件的 SHA-256 和字节数](https://github.com/WilliamDJJ/AI-Engineering-OS/releases/tag/v1.1.61-preview.1)。标签保留了冻结源码，最新首页和研究概览位于 `main` 分支。
+运行 `sha256sum 文件名`，对照[四件原始附件的 SHA-256 和字节数](https://github.com/WilliamDJJ/AI-Engineering-OS/releases/tag/v1.1.61-preview.1)。两个预发布均保留冻结源码。集成指南和案例收录在 `main` 分支，原下载包不含这些新增文档。
 
 ## 验证范围
 
